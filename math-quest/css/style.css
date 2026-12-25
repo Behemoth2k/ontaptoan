@@ -341,3 +341,5 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 @keyframes ma-draw{0%{stroke-dashoffset:100}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
 @media screen and (min-width:1640px){#mathart:not([hidden]){display:block}body.reader-open #mathart{display:none}}
 .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+
+@media(max-width:600px){.bottomnav a{font-size:.66rem;min-width:0}}

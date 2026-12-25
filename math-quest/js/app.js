@@ -190,7 +190,7 @@
   }
 
   /* ---------- bố cục ---------- */
-  const NAV = [["trang-chu", "🏠", "Trang chủ"], ["lo-trinh", "🗺️", "Lộ trình"], ["on-tap", "📚", "Ôn tập"], ["xep-hang", "🏆", "Xếp hạng"], ["ho-so", "👤", "Cá nhân"], ["cai-dat", "⚙️", "Cài đặt"]];
+  const NAV = [["trang-chu", "🏠", "Trang chủ"], ["lo-trinh", "🗺️", "Lộ trình"], ["on-tap", "📚", "Ôn tập"], ["giai-bai", "🧮", "Giải bài"], ["xep-hang", "🏆", "Xếp hạng"], ["ho-so", "👤", "Cá nhân"], ["cai-dat", "⚙️", "Cài đặt"]];
   function shell(active, inner) {
     const side = NAV.map(n => `<a class="nav-item ${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
     const bottom = NAV.filter(n => n[0] !== "cai-dat").map(n => `<a class="${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
@@ -392,7 +392,7 @@
         <div class="card theory"><h2>📘 Kiến thức trọng tâm</h2><p class="muted">${esc(l.intro)}</p>${l.theory.map(t => "<p>" + fmt(t) + "</p>").join("")}<h3 style="margin-top:14px">Công thức cần nhớ</h3>${l.formulas.map(tex).join("")}</div>
         <div class="card"><h2>✏️ Ví dụ minh họa</h2>${ex}</div>
       </div><div class="sticky"><div class="note"><b>💡 GHI NHỚ</b><p style="margin:.5em 0 0">${fmt(l.note)}</p></div>
-        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p><a class="btn block" href="#/luyen-tap/${id}">Bắt đầu luyện tập</a></div></div></div>
+        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p><a class="btn block" href="#/luyen-tap/${id}">Bắt đầu luyện tập</a><a class="btn ghost block" style="margin-top:10px" href="#/giai-bai">🧮 Giải bài tập</a></div></div></div>
       <div class="btn-row">${prev ? `<a class="btn ghost sm" href="#/bai-hoc/${prev.id}">‹ Bài trước</a>` : ""}${next && unlocked(u, next) ? `<a class="btn ghost sm" href="#/bai-hoc/${next.id}">Bài sau ›</a>` : ""}<a class="btn ghost sm" href="#/lo-trinh">Về lộ trình</a></div>`);
   }
   function revealStep(id, k, btn) {
@@ -1068,6 +1068,7 @@ ${chunk}
       case "on-tap": html = viewReview(u); break;
       case "de-cuong": html = viewDoc(u, arg); break;
       case "xep-hang": html = viewBoard(u); break;
+      case "giai-bai": html = viewSolve(u); break;
       case "ho-so": html = viewProfile(u); break;
       case "cai-dat": html = viewSettings(u); break;
       case "ket-qua": html = viewResult(u, arg); break;
@@ -1076,7 +1077,7 @@ ${chunk}
     if (html === null) { $app.innerHTML = shell("", '<div class="empty"><div class="e">🧭</div><h2>Không tìm thấy trang</h2><p>Nội dung bạn tìm không tồn tại.</p><a class="btn" href="#/trang-chu">Về trang chủ</a></div>'); return done(); }
     $app.innerHTML = html; done();
     if (!keepQuiz) window.scrollTo(0, 0);
-    function done() { mathArt(!!u && !["luyen-tap", "kiem-tra"].includes(page)); $app.classList.toggle("still", !!keepQuiz);hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
+    function done() { mathArt(!!u && !["luyen-tap", "kiem-tra"].includes(page)); $app.classList.toggle("still", !!keepQuiz);hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "giai-bai": "Giải bài", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
   }
 
   /* ---------- hình trang trí toán học ở khoảng trống bên phải (màn rộng) ---------- */
@@ -1100,6 +1101,22 @@ ${chunk}
     }
     el.hidden = !show;
   }
+
+  /* ---------- giải bài tập tại chỗ (js/solver.js, không dùng API) ---------- */
+  const SOLVE = { user: "", q: "", out: null };
+  const EXAMPLES = ["x² - 5x + 6 = 0", "2x + 3 < 7", "2x + y = 5; x - y = 1", "đạo hàm x³ - 3x + 2", "nguyên hàm 3x² + 2x", "tích phân x² từ 0 đến 1", "cấp số cộng u1=2 d=3 n=10", "sin(30°) + sqrt(16)"];
+  function viewSolve(u) {
+    if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null });
+    const o = SOLVE.out;
+    const result = !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("")}<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div></div>`;
+    return shell("giai-bai", `<div class="page-head"><h1>Giải bài tập</h1><p>Nhập đề, xem lời giải từng bước. Chạy ngay trên máy, không cần khóa hay đăng ký thêm.</p></div>
+      <form class="card" id="f-solve"><label for="solve-q" class="muted small">Đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0"><div class="btn-row"><button class="btn">Giải</button></div></form>
+      <div aria-live="polite">${result}</div>
+      <div class="card"><h3>Dạng giải được</h3><p class="muted small">Phương trình, bất phương trình, hệ hai ẩn bậc nhất, đạo hàm, nguyên hàm và tích phân đa thức, cấp số, tính giá trị. Chưa đọc được bài toán lời văn hay hình học. Bấm một mẫu để thử:</p><div class="chips">${EXAMPLES.map(t => `<button type="button" class="chip" data-solve="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`);
+  }
+  function solveNow(q) { SOLVE.q = q; SOLVE.out = window.MQSolve(q); rerender(); }
+  document.addEventListener("submit", e => { if (e.target.id !== "f-solve") return; e.preventDefault(); solveNow(document.getElementById("solve-q").value); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-solve]"); if (b) solveNow(b.dataset.solve); });
 
   /* ---------- hiệu ứng ---------- */
   const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
