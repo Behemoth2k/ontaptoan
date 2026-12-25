@@ -110,7 +110,7 @@
   const gradeLessons = g => LESSONS.filter(l => l.grade === g);
   const passed = (u, id) => !!(u.progress[id] && u.progress[id].passed);
   const passedCount = u => LESSONS.filter(l => passed(u, l.id)).length;
-  function unlocked(u, l) { const gl = gradeLessons(l.grade); const i = gl.findIndex(x => x.id === l.id); return i === 0 || passed(u, gl[i - 1].id); }
+  const unlocked = () => true; // không khóa bài: học bài nào trước cũng được
   const todayXP = u => u.xpLog[today()] || 0;
   function streak(u) {
     const s = new Set(u.attempts.map(a => a.day)); let d = today(); if (!s.has(d)) d = addDays(d, -1);
@@ -364,7 +364,7 @@
     };
     const tq = testQuestions(u, g), passedN = gl.filter(l => passed(u, l.id)).length;
     const testCard = `<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:2.2rem">📝</div><div class="grow" style="flex:1;min-width:200px"><h3 style="margin:0">Kiểm tra tổng hợp lớp ${g}</h3><span class="small muted">${passedN >= 2 ? tq.length + " câu hỏi từ " + passedN + " bài đã học" : "Cần hoàn thành ít nhất 2 bài của lớp " + g + " để mở khóa"}</span></div><button class="btn ${passedN >= 2 ? "" : "ghost"}" data-act="start-test" data-g="${g}">${passedN >= 2 ? "Làm bài kiểm tra" : "🔒 Chưa mở"}</button></div>`;
-    return shell("lo-trinh", `<div class="page-head"><h1>Lộ trình Toán THPT</h1><p>Hoàn thành từng chặng để mở bài tiếp theo.</p></div>
+    return shell("lo-trinh", `<div class="page-head"><h1>Lộ trình Toán THPT</h1><p>Mọi bài đều mở sẵn, bạn muốn học bài nào trước cũng được.</p></div>
       <div class="chips" role="tablist" aria-label="Chọn khối lớp">${GRADES.map(x => `<button class="chip ${x === g ? "on" : ""}" data-act="grade" data-g="${x}">Lớp ${x}</button>`).join("")}</div>
       <div class="card" style="margin:16px 0"><div style="display:flex;justify-content:space-between"><b>Tiến độ lớp ${g}</b><span>${done}/${gl.length} bài</span></div><div class="bar green" style="margin-top:8px"><i style="width:${100 * done / gl.length}%"></i></div></div>
       <div class="chips" style="margin-bottom:16px">${chaps.map(c => `<button class="chip ${UI.chap === c ? "on" : ""}" data-act="chap" data-c="${esc(c)}">${c === "Tất cả" ? "Tất cả" : CHAPTERS[c].icon + " " + esc(c)}</button>`).join("")}</div>
@@ -372,6 +372,13 @@
   }
 
   /* ---------- trang 05: bài học ---------- */
+  function videoCard(l) {
+    const v = (window.MQ_VIDEOS || {})[l.id];
+    const find = "https://www.youtube.com/results?search_query=" + encodeURIComponent("Toán " + l.grade + " " + l.title + " bài giảng");
+    const frame = v ? `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${v[0]}" title="Video bài giảng: ${esc(l.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="muted small">Kênh: ${esc(v[1])} · <a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">Mở trên YouTube</a></p>` : "";
+    return `<div class="card"><h2>🎬 Video bài giảng</h2>${frame}<p class="small"><a href="${find}" target="_blank" rel="noopener">Tìm thêm video khác cho bài này</a></p></div>`;
+  }
+
   function viewLesson(u, id) {
     const l = BYID[id]; if (!l) return null;
     if (!unlocked(u, l)) { toast("Hãy hoàn thành bài trước để mở bài này.", "err"); location.hash = "#/lo-trinh"; return ""; }
@@ -381,10 +388,11 @@
     return shell("lo-trinh", `<div class="crumb"><a href="#/lo-trinh">Lộ trình</a> › Lớp ${l.grade} › ${esc(l.chapter)} › Bài ${i + 1}/${gl.length}</div>
       <div class="page-head"><h1>Bài học: ${esc(l.title)}</h1><p><span class="pill">${esc(l.chapter)}</span> <span class="pill orange">${esc(l.level)}</span> <span class="pill gray">${l.questions.length} câu luyện tập</span></p></div>
       <div class="cols"><div>
+        ${videoCard(l)}
         <div class="card theory"><h2>📘 Kiến thức trọng tâm</h2><p class="muted">${esc(l.intro)}</p>${l.theory.map(t => "<p>" + fmt(t) + "</p>").join("")}<h3 style="margin-top:14px">Công thức cần nhớ</h3>${l.formulas.map(tex).join("")}</div>
         <div class="card"><h2>✏️ Ví dụ minh họa</h2>${ex}</div>
       </div><div class="sticky"><div class="note"><b>💡 GHI NHỚ</b><p style="margin:.5em 0 0">${fmt(l.note)}</p></div>
-        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài và mở bài tiếp theo.</p><a class="btn block" href="#/luyen-tap/${id}">Bắt đầu luyện tập</a></div></div></div>
+        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p><a class="btn block" href="#/luyen-tap/${id}">Bắt đầu luyện tập</a></div></div></div>
       <div class="btn-row">${prev ? `<a class="btn ghost sm" href="#/bai-hoc/${prev.id}">‹ Bài trước</a>` : ""}${next && unlocked(u, next) ? `<a class="btn ghost sm" href="#/bai-hoc/${next.id}">Bài sau ›</a>` : ""}<a class="btn ghost sm" href="#/lo-trinh">Về lộ trình</a></div>`);
   }
   function revealStep(id, k, btn) {
