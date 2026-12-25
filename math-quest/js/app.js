@@ -1068,7 +1068,29 @@ ${chunk}
     if (html === null) { $app.innerHTML = shell("", '<div class="empty"><div class="e">🧭</div><h2>Không tìm thấy trang</h2><p>Nội dung bạn tìm không tồn tại.</p><a class="btn" href="#/trang-chu">Về trang chủ</a></div>'); return done(); }
     $app.innerHTML = html; done();
     if (!keepQuiz) window.scrollTo(0, 0);
-    function done() { $app.classList.toggle("still", !!keepQuiz); hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
+    function done() { mathArt(!!u && !["luyen-tap", "kiem-tra"].includes(page)); $app.classList.toggle("still", !!keepQuiz);hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
+  }
+
+  /* ---------- hình trang trí toán học ở khoảng trống bên phải (màn rộng) ---------- */
+  function mathArt(show) {
+    let el = document.getElementById("mathart");
+    if (!el) {
+      let wave = "";
+      for (let x = -100; x <= 400; x += 5) wave += (x === -100 ? "M" : "L") + x + " " + (420 - 45 * Math.sin(x / 50 * Math.PI)).toFixed(1);
+      el = document.createElement("div"); el.id = "mathart"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = `<svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid meet">
+        <path class="ax" d="M60 170H340M200 40V300"/><circle cx="200" cy="170" r="100"/>
+        <g class="spin"><path class="hl" d="M200 170H300"/><circle class="dot" cx="300" cy="170" r="6"/></g>
+        <text x="200" y="325">sin²x + cos²x = 1</text>
+        <path class="ax" d="M40 420H360"/><svg x="50" y="360" width="300" height="120" viewBox="50 360 300 120"><path class="hl wave" d="${wave}"/></svg>
+        <text x="200" y="505">y = sin x</text>
+        <path class="ax" d="M80 650H320M200 535V665"/><path class="hl draw" pathLength="100" d="M110 545Q200 755 290 545"/>
+        <text x="200" y="690">y = x²</text>
+        <circle cx="200" cy="790" r="70"/><g class="turn"><path class="hl" d="M200 720L260.6 825H139.4Z"/></g>
+        <text x="200" y="890">S = abc / 4R</text></svg>`;
+      document.body.appendChild(el);
+    }
+    el.hidden = !show;
   }
 
   /* ---------- hiệu ứng ---------- */
