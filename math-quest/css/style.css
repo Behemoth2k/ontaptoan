@@ -324,3 +324,19 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 #lib-list .listrow{flex-wrap:wrap}
 #lib-list .listrow .grow{flex:1 1 180px}
 @media(max-width:900px){#reader .rd-head{gap:6px;padding:8px}#reader .rd-head button{padding:0 8px;font-size:.8rem}}
+
+/* ---- hình toán học trang trí (chỉ hiện khi bên phải còn trống) ---- */
+#mathart{display:none;position:fixed;top:0;bottom:0;right:0;width:calc(100vw - var(--nav-w) - 1180px);padding:16px;pointer-events:none;opacity:.4}
+#mathart svg{width:100%;height:100%;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mathart .ax{stroke-width:1;opacity:.5}
+#mathart .hl{stroke-width:3}
+#mathart .dot{fill:var(--blue)}
+#mathart text{fill:var(--blue);stroke:none;font-size:18px;font-weight:600;text-anchor:middle}
+#mathart .spin{transform-origin:200px 170px;animation:ma-turn 12s linear infinite reverse}
+#mathart .turn{transform-origin:200px 790px;animation:ma-turn 40s linear infinite}
+#mathart .wave{animation:ma-wave 5s linear infinite}
+#mathart .draw{stroke-dasharray:100;animation:ma-draw 9s ease-in-out infinite}
+@keyframes ma-turn{to{transform:rotate(360deg)}}
+@keyframes ma-wave{to{transform:translateX(100px)}}
+@keyframes ma-draw{0%{stroke-dashoffset:100}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@media screen and (min-width:1640px){#mathart:not([hidden]){display:block}body.reader-open #mathart{display:none}}
