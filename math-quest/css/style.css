@@ -398,3 +398,28 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 .fig .m { stroke: var(--blue); stroke-width: 2.2; }
 .fig .d { fill: var(--blue); }
 .fig text { fill: var(--text); font-size: 13px; font-weight: 600; }
+
+/* nút chatty-bear dùng làm nút gửi ở trang AI */
+button.uv-start { font: inherit; }
+#f-solve .uv-wrap { padding: 24px 24px 12px; } /* chừa 24px cho 4 góc, thẳng mép ô nhập */
+#f-solve .uv-start { flex: 1; }
+#f-solve .uv-start .uv-letter { font-weight: 800; text-transform: uppercase; }
+
+/* Ô chọn xổ xuống. From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/nasty-jellyfish-18
+   MIT License, Copyright (c) Javierrocadev (Javier Roca)
+   --sa: chấm màu chính, --sb: quầng màu phụ, --sc: mũi tên và viền khi chọn */
+.uv-sel { --sa: #1d4ed8; --sb: #93c5fd; --sc: #1d4ed8; position: relative; isolation: isolate; overflow: hidden; width: 16rem; max-width: 100%; border-radius: 8px; background: var(--card); }
+.uv-sel::before { content: ""; position: absolute; right: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--sa); filter: blur(16px); box-shadow: -60px 20px 10px 10px var(--sb); opacity: .55; }
+.uv-sel svg { position: absolute; right: 2px; top: 6px; width: 32px; height: 32px; rotate: -45deg; transition: rotate .3s; pointer-events: none; z-index: 1; fill: none; stroke: var(--sc); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.uv-sel:hover svg, .uv-sel:focus-within svg { rotate: 0deg; }
+.uv-sel select { appearance: none; position: relative; display: block; width: 100%; padding: 10px 40px 10px 10px; background: transparent; border: 1px solid var(--line); border-radius: 8px; outline: none; font: 700 14px/20px inherit; font-family: inherit; color: var(--text); cursor: pointer; }
+.uv-sel select:focus { border-color: var(--sc); box-shadow: 0 0 0 1px var(--sc); }
+.uv-sel option { background: var(--card); color: var(--text); }
+.uv-sel-wide { width: 100%; }
+.uv-sel-gap { margin-bottom: 14px; }
+/* màu riêng cho từng phần */
+.uv-sel-lang { --sa: #0d9488; --sb: #99f6e4; --sc: #0d9488; }
+.uv-sel-prov { --sa: #ea580c; --sb: #fed7aa; --sc: #ea580c; }
+.uv-sel-model { --sa: #15803d; --sb: #bbf7d0; --sc: #15803d; }
+[data-theme=dark] .uv-sel::before { opacity: .3; }
+@media (prefers-reduced-motion: reduce) { .uv-sel svg { transition: none; } }

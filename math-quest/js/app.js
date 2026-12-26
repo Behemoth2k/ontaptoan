@@ -377,14 +377,15 @@
   /* ---------- trang 05: bài học ---------- */
   /* From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/chatty-bear-80
      MIT License, Copyright (c) dexter-st */
-  function startButton(href) {
+  function startButton(href, parts = [["bắt", ""], ["đầu", ""], ["\\", "uv-light"], ["hôm", "uv-bold"], ["nay", "uv-bold"]], label = "Bắt đầu luyện tập") {
     let i = 0;
     const letters = (word, cls) => [...word].map(c => `<span class="uv-letter ${cls}" style="--i:${i++}">${c}</span>`).join("");
     const space = '<span class="uv-letter" style="--i:0">&nbsp;</span>';
-    const text = letters("bắt", "") + space + letters("đầu", "") + space + letters("\\", "uv-light") + space + letters("hôm", "uv-bold") + space + letters("nay", "uv-bold");
+    const text = parts.map(([w, c]) => letters(w, c)).join(space);
     const path = "M11.4381 1L0 1V0L11.4381 1.78814e-07C12.6316 -2.98023e-07 13.7762 0.474106 14.6201 1.31802L27.1577 13.8555C28.0016 14.6995 28.4757 15.8441 28.4757 17.0375V28.4757H27.4757V17.0375C27.4757 16.1093 27.1069 15.219 26.4505 14.5627L13.913 2.02513C13.2566 1.36875 12.3664 1 11.4381 1Z";
     const corner = cls => `<svg class="uv-corner ${cls}" viewBox="0 0 29 29" fill="none" aria-hidden="true"><path fill-rule="evenodd" d="${path}"></path></svg>`;
-    return `<div class="uv-wrap"><a class="uv-start" href="${href}" aria-label="Bắt đầu luyện tập"><span class="uv-txt" aria-hidden="true">${text}</span>${corner("uv-top uv-left uv-r270")}${corner("uv-top uv-right")}${corner("uv-bottom uv-left uv-r180")}${corner("uv-bottom uv-right uv-r90")}</a></div>`;
+    const open = href ? `a class="uv-start" href="${href}"` : 'button type="submit" class="uv-start"'; // không có link: nút gửi form
+    return `<div class="uv-wrap"><${open} aria-label="${label}"><span class="uv-txt" aria-hidden="true">${text}</span>${corner("uv-top uv-left uv-r270")}${corner("uv-top uv-right")}${corner("uv-bottom uv-left uv-r180")}${corner("uv-bottom uv-right uv-r90")}</${href ? "a" : "button"}></div>`;
   }
   function videoCard(l) {
     const v = (window.MQ_VIDEOS || {})[l.id];
@@ -547,13 +548,13 @@
         <div class="srow"><div class="t"><b>Cỡ chữ</b></div><div class="seg">${[["s", "Nhỏ"], ["m", "Vừa"], ["l", "Lớn"]].map(f => `<button data-act="fsize" data-v="${f[0]}" class="${cu.font === f[0] ? "on" : ""}">${f[1]}</button>`).join("")}</div></div>
         <div class="srow"><div class="t"><b>Khôi phục giao diện mặc định</b></div><button class="btn ghost sm" data-act="cureset">Khôi phục</button></div></div>
       <div class="card"><h2>🤖 AI tóm tắt</h2><p class="muted small" style="margin-top:0">Dán khóa API của bạn (lấy tại ${AI[aiCfg().provider].site}) để ${AI[aiCfg().provider].name} tóm tắt đề cương và sách. Khi bật, nội dung bạn tải lên được gửi tới ${AI[aiCfg().provider].company}. ${aiCfg().provider === "groq" ? "Gói miễn phí có giới hạn số lần gọi mỗi phút và mỗi ngày, nên tài liệu dài sẽ chậm." : "Chi phí tính vào tài khoản API của bạn; khóa API trả phí riêng, không đi kèm gói ChatGPT Plus."} Khóa chỉ lưu trong trình duyệt này; chỉ nên dùng trên máy cá nhân.</p><div id="ai-alert"></div>
-        <div class="field"><label for="s-aiprov">Dịch vụ</label><select class="input" id="s-aiprov">${Object.entries(AI).map(([k, v]) => `<option value="${k}" ${aiCfg().provider === k ? "selected" : ""}>${v.name} (${v.company})</option>`).join("")}</select></div>
+        <div class="field"><label for="s-aiprov">Dịch vụ</label>${uvSelect("prov", "s-aiprov", Object.entries(AI).map(([k, v]) => `<option value="${k}" ${aiCfg().provider === k ? "selected" : ""}>${v.name} (${v.company})</option>`).join(""), "uv-sel-wide")}</div>
         <div class="field"><label for="s-aikey">Khóa API ${aiCfg().key ? '<span class="pill green">Đã lưu …' + esc(aiCfg().key.slice(-4)) + "</span>" : '<span class="pill gray">Chưa bật</span>'}</label><input class="input" id="s-aikey" type="password" autocomplete="off" placeholder="${AI[aiCfg().provider].hint}" spellcheck="false"></div>
-        <div class="field"><label for="s-aimodel">Mô hình</label><select class="input" id="s-aimodel">${AI[aiCfg().provider].models.map(m => `<option value="${m[0]}" ${aiCfg().model === m[0] ? "selected" : ""}>${esc(m[1])}</option>`).join("")}</select></div>
+        <div class="field"><label for="s-aimodel">Mô hình</label>${uvSelect("model", "s-aimodel", AI[aiCfg().provider].models.map(m => `<option value="${m[0]}" ${aiCfg().model === m[0] ? "selected" : ""}>${esc(m[1])}</option>`).join(""), "uv-sel-wide")}</div>
         <div class="btn-row" style="margin-top:0"><button class="btn sm" data-act="ai-save">Lưu</button><button class="btn ghost sm" data-act="ai-test">Kiểm tra kết nối</button>${aiCfg().key ? '<button class="btn ghost sm" data-act="ai-clear">Xóa khóa</button>' : ""}</div></div>
       <div class="card"><h2>Giao diện & ngôn ngữ</h2>
         <div class="srow"><div class="t"><b>Giao diện</b></div><div class="seg"><button data-act="theme" data-v="light" class="${s.theme === "light" ? "on" : ""}">☀️ Sáng</button><button data-act="theme" data-v="dark" class="${s.theme === "dark" ? "on" : ""}">🌙 Tối</button></div></div>
-        <div class="srow"><div class="t"><b>Ngôn ngữ</b><span class="small muted">Các ngôn ngữ khác sẽ được bổ sung sau</span></div><select class="input" style="width:auto" id="s-lang"><option>Tiếng Việt</option></select></div></div>
+        <div class="srow"><div class="t"><b>Ngôn ngữ</b><span class="small muted">Các ngôn ngữ khác sẽ được bổ sung sau</span></div>${uvSelect("lang", "s-lang", "<option>Tiếng Việt</option>")}</div></div>
       <div class="card"><h2>Quyền riêng tư</h2>
         <div class="srow"><div class="t"><b>Hiện tên trên bảng xếp hạng</b><span class="small muted">Chỉ hiển thị tên, khối lớp, cấp độ</span></div>${sw("s-board", s.showBoard !== false)}</div>
         <div class="srow"><div class="t"><b>Xóa toàn bộ tiến độ học</b><span class="small muted">Đưa XP, huy hiệu, bài đã học về ban đầu</span></div><button class="btn danger sm" data-act="reset">Xóa tiến độ</button></div>
@@ -1125,13 +1126,25 @@ ${chunk}
   const SOLVE = { user: "", q: "", out: null, busy: false, timer: 0 };
   const thinking = '<div class="mq-load-box" role="status" aria-label="Đang suy nghĩ"><div class="mq-loader"></div></div>';
   const EXAMPLES = ["bảng cửu chương 7", "đạo hàm là gì?", "sin x = 1/2", "diện tích hình tròn bán kính 5", "x² - 5x + 6 = 0", "2x + 3 < 7", "2x + y = 5; x - y = 1", "đạo hàm x³ - 3x + 2", "nguyên hàm 3x² + 2x", "tích phân x² từ 0 đến 1", "cấp số cộng u1=2 d=3 n=10", "sin(30°) + sqrt(16)"];
+  /* Ô chọn xổ xuống. From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/nasty-jellyfish-18
+     MIT License, Copyright (c) Javierrocadev (Javier Roca). kind đổi màu theo từng phần. */
+  const uvSelect = (kind, id, options, cls = "") => `<div class="uv-sel uv-sel-${kind} ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M60.7,53.6,50,64.3m0,0L39.3,53.6M50,64.3V35.7m0,46.4A32.1,32.1,0,1,1,82.1,50,32.1,32.1,0,0,1,50,82.1Z"></path></svg><select id="${id}">${options}</select></div>`;
+  /* trang AI: chọn dạng bài thì điền sẵn một câu mẫu vào ô hỏi */
+  const KINDS = [["Phương trình", "x^2 - 5x + 6 = 0"], ["Bất phương trình", "2x + 3 < 7"], ["Hệ phương trình", "2x + y = 5; x - y = 1"], ["Lượng giác", "sin x = 1/2"], ["Cấp số", "cấp số cộng u1=2 d=3 n=10"], ["Đạo hàm", "đạo hàm x^3 - 3x + 2"], ["Nguyên hàm", "nguyên hàm 3x^2 + 2x"], ["Tổ hợp", "tổ hợp chập 2 của 5"], ["Hình học", "diện tích hình tròn bán kính 5"], ["Hỏi lý thuyết", "đạo hàm là gì?"]];
+  const kindOptions = () => '<option value="">Chọn dạng bài…</option>' + KINDS.map(([n], i) => `<option value="${i}" ${SOLVE.kind === String(i) ? "selected" : ""}>${n}</option>`).join("");
+  document.addEventListener("change", e => {
+    if (e.target.id !== "solve-kind" || !e.target.value) return;
+    const input = document.getElementById("solve-q");
+    SOLVE.kind = e.target.value; SOLVE.q = input.value = KINDS[+e.target.value][1]; input.focus();
+  });
+
   function viewSolve(u) {
     if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null, busy: false });
     const o = SOLVE.out;
     const answer = !o || o.error ? "" : o.plain ? o.steps.map(t => `<p>${fmt(t)}</p>`).join("") + (o.lesson ? `<a class="btn ghost sm" href="#/bai-hoc/${o.lesson}">Mở bài học này</a>` : "") : o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("") + `<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div>`;
     const result = SOLVE.busy ? thinking : !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.fig || ""}${answer}</div>`;
     return shell("giai-bai", `<div class="page-head"><h1>AI Toán</h1><p>Hỏi lý thuyết hoặc nhập đề để xem lời giải. Chạy ngay trên máy, không cần khóa.</p></div>
-      <form class="card" id="f-solve"><label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0"><div class="btn-row"><button class="btn">Hỏi</button></div></form>
+      <form class="card" id="f-solve">${uvSelect("topic", "solve-kind", kindOptions(), "uv-sel-gap")}<label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0">${startButton("", [["giải", ""], ["bài", ""], ["giúp", "uv-bold"], ["mình", "uv-bold"]], "Giải bài giúp mình")}</form>
       <div aria-live="polite">${result}</div>
       <div class="card"><h3>Mình làm được gì</h3><p class="muted small">Giải phương trình, bất phương trình, hệ, đạo hàm, tích phân, cấp số, mũ, lôgarit, lượng giác cơ bản, tổ hợp, bảng cửu chương, diện tích và thể tích, giải thích lý thuyết theo bài học. Chưa đọc được bài toán lời văn. Bấm một mẫu để thử:</p><div class="chips">${EXAMPLES.map(t => `<button type="button" class="chip" data-solve="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`);
   }
