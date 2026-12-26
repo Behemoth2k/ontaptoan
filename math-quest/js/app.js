@@ -68,7 +68,7 @@
     write: user => { DB = load(); const i = DB.users.findIndex(u => u.id === user.id); if (i < 0) DB.users.push(user); else DB.users[i] = user; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { toast("Bộ nhớ trình duyệt đầy, chưa lưu được dữ liệu tải về.", "err"); } },
     score: u => ({ name: String(u.name).slice(0, 60), avatar: u.avatar, grade: u.grade, total_xp: totalXP(u), week_xp: weeklyXP(u), week_start: weekStart(), visible: u.settings.showBoard !== false })
   });
-  const newUser = o => Object.assign({ username: "", avatar: AVATARS[Math.floor(Date.now() / 1000) % AVATARS.length], created: Date.now(), settings: { goal: 30, sound: true, notif: false, theme: "light", showBoard: true }, progress: {}, attempts: [], xpLog: {}, badges: {}, goalHit: false }, o);
+  const newUser = o => Object.assign({ username: "", avatar: AVATARS[Math.floor(Date.now() / 1000) % AVATARS.length], created: Date.now(), settings: { goal: 30, sound: true, notif: false, theme: "dark", dk: 1, showBoard: true }, progress: {}, attempts: [], xpLog: {}, badges: {}, goalHit: false }, o);
   /* Sau khi máy chủ xác thực xong: tải dữ liệu về, hoặc chuyển tài khoản cũ trên máy này lên */
   async function enterCloud(acc, pw) {
     localStorage.setItem(SKEY, acc.id);
@@ -194,10 +194,32 @@
 
   /* ---------- bố cục ---------- */
   const NAV = [["trang-chu", "🏠", "Trang chủ"], ["lo-trinh", "🗺️", "Lộ trình"], ["on-tap", "📚", "Ôn tập"], ["giai-bai", "🤖", "AI"], ["xep-hang", "🏆", "Xếp hạng"], ["ho-so", "👤", "Cá nhân"], ["cai-dat", "⚙️", "Cài đặt"]];
+  /* Nút ☰ ẩn/hiện menu. From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
+     MIT License, Copyright (c) Cevorob (Cevorob). Dấu X = menu đang mở. */
+  const phone = matchMedia("(max-width:900px)");
+  const SIDE = { off: localStorage.getItem("mq_side") === "off", drawer: false }; // off: máy tính đã thu gọn; drawer: điện thoại đang mở
+  const sideOpen = () => phone.matches ? SIDE.drawer : !SIDE.off;
+  const sideClass = () => (SIDE.off ? " side-off" : "") + (SIDE.drawer ? " drawer" : "");
+  const burger = () => `<label class="uv-burger"><input type="checkbox" id="side-toggle" aria-label="Ẩn hoặc hiện menu" ${sideOpen() ? "checked" : ""}><span></span><span></span><span></span></label>`;
+  function setSide(open) {
+    if (phone.matches) SIDE.drawer = open;
+    else { SIDE.off = !open; try { localStorage.setItem("mq_side", open ? "on" : "off"); } catch (e) { /* không lưu được thì thôi */ } }
+    syncSide();
+  }
+  function syncSide() { // đổi class tại chỗ, không vẽ lại trang để thấy hiệu ứng
+    const box = document.querySelector(".shell"), t = document.getElementById("side-toggle");
+    if (box) { box.classList.toggle("side-off", SIDE.off); box.classList.toggle("drawer", SIDE.drawer); }
+    if (t) t.checked = sideOpen();
+  }
+  document.addEventListener("change", e => { if (e.target.id === "side-toggle") setSide(e.target.checked); });
+  document.addEventListener("click", e => { if (SIDE.drawer && e.target.closest("[data-side-close], .sidebar a")) setSide(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && SIDE.drawer) setSide(false); });
+  phone.addEventListener("change", () => { SIDE.drawer = false; syncSide(); });
+
   function shell(active, inner) {
     const side = NAV.map(n => `<a class="nav-item ${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
     const bottom = NAV.filter(n => n[0] !== "cai-dat").map(n => `<a class="${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
-    return `<div class="shell"><aside class="sidebar"><div class="brand"><div class="logo">∑</div>MATH QUEST</div>${side}<div class="side-foot">Toán lớp 11</div></aside><main class="main" id="main">${inner}</main><nav class="bottomnav" aria-label="Điều hướng chính">${bottom}</nav></div>`;
+    return `<div class="shell${sideClass()}">${burger()}<div class="side-shade" data-side-close></div><aside class="sidebar"><div class="brand"><div class="logo">∑</div>MATH QUEST</div>${side}<div class="side-foot">Toán lớp 11</div></aside><main class="main" id="main">${inner}</main><nav class="bottomnav" aria-label="Điều hướng chính">${bottom}</nav></div>`;
   }
   const authShell = inner => `<div class="auth"><div class="auth-card"><div class="brand"><div class="logo">∑</div>MATH QUEST</div><p class="auth-sub">Học Toán lớp 11 theo chặng • Tích XP mỗi ngày</p><div class="card">${inner}</div></div></div>`;
   const statChips = u => { const xp = totalXP(u); return `<div class="topstats"><div class="ts"><span style="display:inline-block;animation:flame 1.4s infinite">🔥</span> ${streak(u)} ngày</div><div class="ts">⭐ ${xp} XP</div><div class="ts">🏅 Cấp ${levelOf(xp)}</div></div>`; };
@@ -281,7 +303,7 @@
       return;
     }
     const salt = uid(); const hash = await hashPw(pw, salt);
-    const u = { id: uid(), name, email, username: username || "", salt, hash, grade, avatar: AVATARS[Math.floor(Date.now() / 1000) % AVATARS.length], created: Date.now(), settings: { goal: 30, sound: true, notif: false, theme: "light", showBoard: true }, progress: {}, attempts: [], xpLog: {}, badges: {}, goalHit: false };
+    const u = { id: uid(), name, email, username: username || "", salt, hash, grade, avatar: AVATARS[Math.floor(Date.now() / 1000) % AVATARS.length], created: Date.now(), settings: { goal: 30, sound: true, notif: false, theme: "dark", dk: 1, showBoard: true }, progress: {}, attempts: [], xpLog: {}, badges: {}, goalHit: false };
     DB.users.push(u);
     if (!save()) { DB.users.pop(); busy(btn, false, "Tạo tài khoản"); return; }
     localStorage.setItem(SKEY, u.id); toast("Tạo tài khoản thành công! 🎉", "ok"); location.hash = "#/trang-chu";
@@ -352,7 +374,26 @@
   }
 
   /* ---------- trang 04: lộ trình ---------- */
-  const UI = { grade: null, chap: "Tất cả", tab: "week" };
+  const UI = { grade: null, chap: "Tất cả", tab: "week", level: 0 };
+  /* Núm xoay chọn độ khó. From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/grumpy-deer-99
+     MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+  const LEVELS = [["Tất cả", []], ["Cơ bản", ["Cơ bản"]], ["Cơ bản + Trung bình", ["Cơ bản", "Trung bình"]], ["Trung bình", ["Trung bình"]], ["Trung bình + Nâng cao", ["Trung bình", "Nâng cao"]], ["Nâng cao", ["Nâng cao"]]];
+  const inLevel = l => !LEVELS[UI.level][1].length || LEVELS[UI.level][1].includes(l.level);
+  const levelDial = list => {
+    const six = LEVELS.map((x, i) => i);
+    return `<div class="card uv-dial-card"><div class="uv-dial">${six.map(i => `<input type="radio" id="uv-lv${i + 1}" name="uv-level" value="${i}" aria-label="Độ khó ${i + 1}: ${LEVELS[i][0]}" ${UI.level === i ? "checked" : ""}>`).join("")}${six.map(i => `<label for="uv-lv${i + 1}" class="l${i + 1}"></label>`).join("")}<div class="dial"></div><div class="notches" aria-hidden="true">${six.map(i => `<div class="notch" style="--n:${i + 1}"></div>`).join("")}</div></div>
+      <div><b>Độ khó bài tập</b><div id="uv-level-text" aria-live="polite">${levelText(list)}</div><span class="small muted">Bấm vào núm để xoay sang nấc kế</span></div></div>`;
+  };
+  const levelText = list => `${UI.level + 1}. ${LEVELS[UI.level][0]} · ${list.filter(inLevel).length} bài`;
+  document.addEventListener("change", e => {
+    if (e.target.name !== "uv-level") return;
+    UI.level = +e.target.value; // lọc tại chỗ để thấy kim xoay
+    const stages = [...document.querySelectorAll(".path .stage")];
+    stages.forEach(el => el.hidden = !inLevel(BYID[el.dataset.id]));
+    const shown = stages.map(el => BYID[el.dataset.id]);
+    document.getElementById("uv-level-text").textContent = levelText(shown);
+    document.getElementById("uv-level-empty").hidden = shown.some(inLevel);
+  });
   function viewPath(u) {
     if (!UI.grade) UI.grade = u.grade;
     const g = UI.grade, gl = gradeLessons(g), shown = gl.filter(l => UI.chap === "Tất cả" || l.chapter === UI.chap);
@@ -363,7 +404,7 @@
       const p = u.progress[l.id], isDone = passed(u, l.id), open = unlocked(u, l), isCur = cur && cur.id === l.id;
       const cls = isDone ? "done" : !open ? "locked" : isCur ? "current" : "";
       const status = isDone ? `<span class="stars" aria-label="${stars(p.best, p.total)} sao">${"★".repeat(stars(p.best, p.total))}${"☆".repeat(3 - stars(p.best, p.total))}</span> <span class="small muted">${p.best}/${p.total} đúng</span>` : !open ? '<span class="pill gray">🔒 Hoàn thành bài trước để mở</span>' : p ? '<span class="pill orange">Đang học</span>' : '<span class="pill">Sẵn sàng</span>';
-      return `<button class="stage ${cls}" data-act="open-lesson" data-id="${l.id}"><div class="node">${isDone ? "✓" : !open ? "🔒" : CHAPTERS[l.chapter].icon}</div><div class="grow"><b>${esc(l.title)}</b><span class="small muted">${esc(l.chapter)} · ${esc(l.level)} · ${l.questions.length} câu hỏi</span><div style="margin-top:4px">${status}</div></div><span class="muted" aria-hidden="true">›</span></button>`;
+      return `<button class="stage ${cls}" data-act="open-lesson" data-id="${l.id}" ${inLevel(l) ? "" : "hidden"}><div class="node">${isDone ? "✓" : !open ? "🔒" : CHAPTERS[l.chapter].icon}</div><div class="grow"><b>${esc(l.title)}</b><span class="small muted">${esc(l.chapter)} · ${esc(l.level)} · ${l.questions.length} câu hỏi</span><div style="margin-top:4px">${status}</div></div><span class="muted" aria-hidden="true">›</span></button>`;
     };
     const tq = testQuestions(u, g), passedN = gl.filter(l => passed(u, l.id)).length;
     const testCard = `<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:2.2rem">📝</div><div class="grow" style="flex:1;min-width:200px"><h3 style="margin:0">Kiểm tra tổng hợp lớp ${g}</h3><span class="small muted">${passedN >= 2 ? tq.length + " câu hỏi từ " + passedN + " bài đã học" : "Cần hoàn thành ít nhất 2 bài của lớp " + g + " để mở khóa"}</span></div><button class="btn ${passedN >= 2 ? "" : "ghost"}" data-act="start-test" data-g="${g}">${passedN >= 2 ? "Làm bài kiểm tra" : "🔒 Chưa mở"}</button></div>`;
@@ -371,6 +412,7 @@
       <div class="chips" role="tablist" aria-label="Chọn khối lớp" hidden>${GRADES.map(x => `<button class="chip ${x === g ? "on" : ""}" data-act="grade" data-g="${x}">Lớp ${x}</button>`).join("")}</div>
       <div class="card" style="margin:16px 0"><div style="display:flex;justify-content:space-between"><b>Tiến độ lớp ${g}</b><span>${done}/${gl.length} bài</span></div><div class="bar green" style="margin-top:8px"><i style="width:${100 * done / gl.length}%"></i></div></div>
       <div class="chips" style="margin-bottom:16px">${chaps.map(c => `<button class="chip ${UI.chap === c ? "on" : ""}" data-act="chap" data-c="${esc(c)}">${c === "Tất cả" ? "Tất cả" : CHAPTERS[c].icon + " " + esc(c)}</button>`).join("")}</div>
+      ${levelDial(shown)}<p class="muted" id="uv-level-empty" ${shown.some(inLevel) ? "hidden" : ""}>Chủ đề này chưa có bài ở độ khó đã chọn.</p>
       <div class="path">${shown.map(node).join("")}</div>${testCard}`);
   }
 
@@ -531,7 +573,7 @@
 
   /* ---------- trang 09: cài đặt ---------- */
   function viewSettings(u) {
-    const s = u.settings, cu = custom(u), sw =(id, on) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><span></span></label>`;
+    const s = u.settings, cu = custom(u), sw = (id, on) => orbSwitch(id, on);
     return shell("cai-dat", `<div class="page-head"><h1>Cài đặt</h1><p>Điều chỉnh trải nghiệm học tập của bạn.</p></div>
       <div class="cols"><div>
       <div class="card"><h2>Học tập</h2>
@@ -540,11 +582,8 @@
         <div class="srow"><div class="t"><b>Âm thanh</b><span class="small muted">Âm báo khi trả lời đúng/sai</span></div>${sw("s-sound", s.sound)}</div></div>
       <div class="card"><h2>🎨 Tùy chỉnh giao diện</h2>
         <div class="srow" style="display:block"><div class="t"><b>Màu chủ đạo</b><span class="small muted">Áp dụng cho nút, thanh tiến độ, mục đang chọn</span></div>
-          <div class="avpick" style="margin-top:10px">${ACCENTS.map(a => `<button data-act="accent" data-v="${a}" style="background:${a};border-color:${cu.accent === a ? "var(--text)" : "transparent"}" aria-label="Màu ${a}" aria-pressed="${cu.accent === a}"></button>`).join("")}<label class="avpick-custom" title="Chọn màu khác"><input type="color" id="s-color" value="${cu.accent}"></label></div></div>
-        <div class="srow" style="display:block"><div class="t"><b>Hình nền</b><span class="small muted">Chọn màu, họa tiết hoặc ảnh của bạn</span></div>
-          <div class="bgpick" style="margin-top:10px">${BGS.map(b => `<button data-act="bg" data-v="${b.id}" class="${cu.bg === b.id ? "on" : ""}" aria-pressed="${cu.bg === b.id}"><i class="bgsw" data-sw="${b.id}"></i><span>${b.n}</span></button>`).join("")}${u.bgImage ? `<button data-act="bg" data-v="image" class="${cu.bg === "image" ? "on" : ""}" aria-pressed="${cu.bg === "image"}"><i class="bgsw" style="background:url('${u.bgImage}') center/cover"></i><span>Ảnh của tôi</span></button>` : ""}</div>
-          <div class="btn-row" style="margin-top:10px"><label class="btn ghost sm" style="cursor:pointer">📷 Tải ảnh nền lên<input type="file" id="s-file" accept="image/*" hidden></label>${u.bgImage ? '<button class="btn ghost sm" data-act="bgdel">Xóa ảnh đã tải</button>' : ""}</div></div>
-        ${cu.bg === "image" ? `<div class="srow"><div class="t"><b>Độ mờ lớp phủ</b><span class="small muted">Tăng để chữ dễ đọc hơn</span></div><input type="range" id="s-overlay" min="30" max="95" value="${Math.round(cu.overlay * 100)}" style="width:140px"></div>` : ""}
+          <div class="avpick" style="margin-top:10px">${colorRow(shownAccent(u, u.settings.theme === "dark"))}<label class="avpick-custom" title="Chọn màu khác"><input type="color" id="s-color" value="${cu.accent}"></label></div></div>
+        
         <div class="srow"><div class="t"><b>Cỡ chữ</b></div><div class="seg">${[["s", "Nhỏ"], ["m", "Vừa"], ["l", "Lớn"]].map(f => `<button data-act="fsize" data-v="${f[0]}" class="${cu.font === f[0] ? "on" : ""}">${f[1]}</button>`).join("")}</div></div>
         <div class="srow"><div class="t"><b>Khôi phục giao diện mặc định</b></div><button class="btn ghost sm" data-act="cureset">Khôi phục</button></div></div>
       <div class="card"><h2>🤖 AI tóm tắt</h2><p class="muted small" style="margin-top:0">Dán khóa API của bạn (lấy tại ${AI[aiCfg().provider].site}) để ${AI[aiCfg().provider].name} tóm tắt đề cương và sách. Khi bật, nội dung bạn tải lên được gửi tới ${AI[aiCfg().provider].company}. ${aiCfg().provider === "groq" ? "Gói miễn phí có giới hạn số lần gọi mỗi phút và mỗi ngày, nên tài liệu dài sẽ chậm." : "Chi phí tính vào tài khoản API của bạn; khóa API trả phí riêng, không đi kèm gói ChatGPT Plus."} Khóa chỉ lưu trong trình duyệt này; chỉ nên dùng trên máy cá nhân.</p><div id="ai-alert"></div>
@@ -553,7 +592,7 @@
         <div class="field"><label for="s-aimodel">Mô hình</label>${uvSelect("model", "s-aimodel", AI[aiCfg().provider].models.map(m => `<option value="${m[0]}" ${aiCfg().model === m[0] ? "selected" : ""}>${esc(m[1])}</option>`).join(""), "uv-sel-wide")}</div>
         <div class="btn-row" style="margin-top:0"><button class="btn sm" data-act="ai-save">Lưu</button><button class="btn ghost sm" data-act="ai-test">Kiểm tra kết nối</button>${aiCfg().key ? '<button class="btn ghost sm" data-act="ai-clear">Xóa khóa</button>' : ""}</div></div>
       <div class="card"><h2>Giao diện & ngôn ngữ</h2>
-        <div class="srow"><div class="t"><b>Giao diện</b></div><div class="seg"><button data-act="theme" data-v="light" class="${s.theme === "light" ? "on" : ""}">☀️ Sáng</button><button data-act="theme" data-v="dark" class="${s.theme === "dark" ? "on" : ""}">🌙 Tối</button></div></div>
+        <div class="srow"><div class="t"><b>Giao diện sáng</b><span class="small muted">Bật là nền sáng, tắt là nền tối</span></div>${themeSwitch(s.theme)}</div>
         <div class="srow"><div class="t"><b>Ngôn ngữ</b><span class="small muted">Các ngôn ngữ khác sẽ được bổ sung sau</span></div>${uvSelect("lang", "s-lang", "<option>Tiếng Việt</option>")}</div></div>
       <div class="card"><h2>Quyền riêng tư</h2>
         <div class="srow"><div class="t"><b>Hiện tên trên bảng xếp hạng</b><span class="small muted">Chỉ hiển thị tên, khối lớp, cấp độ</span></div>${sw("s-board", s.showBoard !== false)}</div>
@@ -582,23 +621,47 @@
   function applyBackground(id, dark, img, overlay) {
     const s = document.body.style; s.backgroundColor = s.backgroundImage = s.backgroundSize = s.backgroundAttachment = s.backgroundPosition = "";
     if (id === "image" && img) {
-      const o = dark ? "10,18,38" : "243,247,254";
+      const o = dark ? "14,17,16" : "243,247,254";
       s.backgroundImage = `linear-gradient(rgba(${o},${overlay}),rgba(${o},${overlay})),url("${img}")`; s.backgroundSize = "cover"; s.backgroundPosition = "center"; s.backgroundAttachment = "fixed";
     } else if (id === "grid" || id === "dots") {
-      const line = dark ? "rgba(120,160,255,.10)" : "rgba(29,108,242,.09)";
+      const line = dark ? "rgba(61,255,120,.10)" : "rgba(29,108,242,.09)";
       s.backgroundImage = id === "grid" ? `linear-gradient(${line} 1px,transparent 1px),linear-gradient(90deg,${line} 1px,transparent 1px)` : `radial-gradient(${line.replace(/\.\d+\)/, ".35)")} 1.5px,transparent 1.6px)`;
       s.backgroundSize = id === "grid" ? "28px 28px" : "22px 22px";
     } else { const b = BGS.find(x => x.id === id); if (b && b.c) s.backgroundColor = b.c[dark ? 1 : 0]; }
   }
+  /* nền tối: chưa tự chọn màu thì dùng xanh lá; đã bấm chọn thì giữ đúng màu đó */
+  const shownAccent = (u, dark) => { const a = custom(u).accent; return dark && !u.settings.accentPicked && a === DEF_CUSTOM.accent ? "#16a34a" : a; };
   function applyTheme() {
-    const u = me(), root = document.documentElement, dark = (u ? u.settings.theme : localStorage.getItem("mq_theme") || "light") === "dark";
+    const u = me(), root = document.documentElement;
+    if (u && !u.settings.dk) { u.settings.dk = 1; u.settings.theme = "dark"; localStorage.setItem("mq_theme", "dark"); save(); } // đổi sang giao diện tối một lần, sau đó tùy người dùng
+    const dark = (u ? u.settings.theme : localStorage.getItem("mq_theme") || "dark") === "dark";
     root.dataset.theme = dark ? "dark" : "light";
     if (!u) { ["--blue", "--blue-d", "--blue-l", "--blue-xl"].forEach(k => root.style.removeProperty(k)); root.style.fontSize = ""; applyBackground("default", dark); return; }
-    const c = custom(u), base = dark ? "#111c38" : "#ffffff";
+    const c = custom(u), base = dark ? "#1a1a1a" : "#ffffff";
+    c.accent = shownAccent(u, dark); // nền tối: màu mặc định là xanh lá như khung terminal
     root.style.setProperty("--blue", c.accent); root.style.setProperty("--blue-d", mixHex(c.accent, "#000000", .25));
     root.style.setProperty("--blue-l", mixHex(c.accent, base, dark ? .8 : .88)); root.style.setProperty("--blue-xl", mixHex(c.accent, base, dark ? .88 : .94));
     root.style.fontSize = { s: "15px", m: "", l: "18px" }[c.font] || "";
-    applyBackground(c.bg, dark, u.bgImage, c.overlay);
+    applyBackground("default", dark); // đã bỏ chọn hình nền: luôn dùng nền chính của web
+  }
+  /* Công tắc 3D. From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/bright-dolphin-91
+     MIT License, Copyright (c) Yaya12085 (Yaya Mohamed) */
+  const orbSwitch = (id, on, label) => `<span class="uv-orb"><input type="checkbox" id="${id}" ${label ? `aria-label="${label}"` : ""} ${on ? "checked" : ""}><label for="${id}"></label></span>`;
+  /* công tắc Sáng/Tối: bật = sáng, tắt = tối */
+  const themeSwitch = theme => orbSwitch("s-theme", theme !== "dark", "Giao diện sáng");
+  document.addEventListener("change", e => {
+    if (e.target.id !== "s-theme") return;
+    const u = me(), v = e.target.checked ? "light" : "dark";
+    u.settings.theme = v; localStorage.setItem("mq_theme", v); save(); applyTheme(); // không vẽ lại trang để thấy công tắc trượt
+  });
+  /* Bảng màu. From Uiverse.io by Cobp - https://uiverse.io/Cobp/horrible-quail-18
+     MIT License, Copyright (c) Cobp (Fabio Cobb). Bấm: đổi màu nhấn và chép mã màu. */
+  const colorRow = now => '<div class="uv-colors">' + ACCENTS.map(a => `<button type="button" class="uv-color" style="--color:${a}" data-color="${a}" data-act="accent" data-v="${a}" aria-label="Màu ${a}" aria-pressed="${now === a}"></button>`).join("") + "</div>";
+  function pickAccent(color) {
+    me().settings.accentPicked = 1;
+    setCustom({ accent: color }, true);
+    const btn = document.querySelector(`.uv-color[data-v="${color}"]`); if (btn) btn.focus({ preventScroll: true });
+    if (navigator.clipboard) navigator.clipboard.writeText(color).then(() => toast("Đã đổi màu và chép mã " + color, "ok"), () => {});
   }
   function setCustom(patch, rerenderNow) { const u = me(); u.settings.custom = Object.assign(custom(u), patch); if (save()) { applyTheme(); if (rerenderNow) rerender(); } }
   function loadBgImage(file) {
@@ -1034,7 +1097,7 @@ ${chunk}
     try {
       const raw = file ? await extractText(file) : pasted;
       if (!title) title = file ? file.name.replace(/\.[^.]+$/, "") : "Đề cương " + new Date().toLocaleDateString("vi-VN");
-      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = '<div class="mq-load-box"><div class="mq-loader"></div></div><div class="alert ok">' + esc(m) + "</div>"; });
+      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = thinking + '<div class="alert ok">' + esc(m) + "</div>"; });
       const d = { id: uid(), title, file: file ? file.name : "", created: Date.now(), summary: r.summary, ai: r.ai };
       (u.docs = u.docs || []).unshift(d);
       if (!save()) { u.docs.shift(); busy(btn, false, "Tóm tắt"); return; }
@@ -1124,7 +1187,9 @@ ${chunk}
 
   /* ---------- giải bài tập tại chỗ (js/solver.js, không dùng API) ---------- */
   const SOLVE = { user: "", q: "", out: null, busy: false, timer: 0 };
-  const thinking = '<div class="mq-load-box" role="status" aria-label="Đang suy nghĩ"><div class="mq-loader"></div></div>';
+  /* From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/ugly-bullfrog-62
+     MIT License, Copyright (c) jeremyssocial (nr.bln) */
+  const thinking = '<div class="uv-term-box" role="status" aria-label="Đang suy nghĩ"><div class="uv-term" aria-hidden="true"><div class="uv-term-head"><span class="uv-term-title">Trạng thái</span><span class="uv-term-dots"><i></i><i></i><i></i></span></div><div class="uv-term-text">Đang nghĩ...</div></div></div>';
   const EXAMPLES = ["bảng cửu chương 7", "đạo hàm là gì?", "sin x = 1/2", "diện tích hình tròn bán kính 5", "x² - 5x + 6 = 0", "2x + 3 < 7", "2x + y = 5; x - y = 1", "đạo hàm x³ - 3x + 2", "nguyên hàm 3x² + 2x", "tích phân x² từ 0 đến 1", "cấp số cộng u1=2 d=3 n=10", "sin(30°) + sqrt(16)"];
   /* Ô chọn xổ xuống. From Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/nasty-jellyfish-18
      MIT License, Copyright (c) Javierrocadev (Javier Roca). kind đổi màu theo từng phần. */
@@ -1138,11 +1203,14 @@ ${chunk}
     SOLVE.kind = e.target.value; SOLVE.q = input.value = KINDS[+e.target.value][1]; input.focus();
   });
 
+  /* khung câu trả lời dùng cùng kiểu cửa sổ terminal với khung loading */
+  const outBox = body => `<div class="card uv-out${SOLVE.grow ? " uv-grow" : ""}"><div class="uv-term-head" aria-hidden="true"><span class="uv-term-title">Trả lời</span><span class="uv-term-dots"><i></i><i></i><i></i></span></div>${body}</div>`;
+
   function viewSolve(u) {
     if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null, busy: false });
     const o = SOLVE.out;
     const answer = !o || o.error ? "" : o.plain ? o.steps.map(t => `<p>${fmt(t)}</p>`).join("") + (o.lesson ? `<a class="btn ghost sm" href="#/bai-hoc/${o.lesson}">Mở bài học này</a>` : "") : o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("") + `<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div>`;
-    const result = SOLVE.busy ? thinking : !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.fig || ""}${answer}</div>`;
+    const result = SOLVE.busy ? thinking : !o ? "" : o.error ? outBox('<p class="uv-out-err">' + esc(o.error) + "</p>") : outBox(`<h2>${esc(o.type)}</h2>${o.fig || ""}${answer}`);
     return shell("giai-bai", `<div class="page-head"><h1>AI Toán</h1><p>Hỏi lý thuyết hoặc nhập đề để xem lời giải. Chạy ngay trên máy, không cần khóa.</p></div>
       <form class="card" id="f-solve">${uvSelect("topic", "solve-kind", kindOptions(), "uv-sel-gap")}<label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0">${startButton("", [["giải", ""], ["bài", ""], ["giúp", "uv-bold"], ["mình", "uv-bold"]], "Giải bài giúp mình")}</form>
       <div aria-live="polite">${result}</div>
@@ -1150,7 +1218,7 @@ ${chunk}
   }
   function solveNow(q) { // chờ một nhịp để thấy hiệu ứng "đang suy nghĩ" rồi mới hiện lời giải
     clearTimeout(SOLVE.timer); Object.assign(SOLVE, { q, out: null, busy: true }); rerender();
-    SOLVE.timer = setTimeout(() => { SOLVE.busy = false; SOLVE.out = window.MQSolve(q); if (location.hash === "#/giai-bai") rerender(); }, 1200);
+    SOLVE.timer = setTimeout(() => { SOLVE.busy = false; SOLVE.out = window.MQSolve(q); SOLVE.grow = true; if (location.hash === "#/giai-bai") rerender(); SOLVE.grow = false; }, 2200); // grow: chỉ dãn khung đúng lúc vừa trả lời xong
   }
   document.addEventListener("submit", e => { if (e.target.id !== "f-solve") return; e.preventDefault(); solveNow(document.getElementById("solve-q").value); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-solve]"); if (b) solveNow(b.dataset.solve); });
@@ -1237,13 +1305,13 @@ ${chunk}
       case "dl-doc": { const d = u.docs.find(x => x.id === el.dataset.id); download("tom-tat-" + slug(d.title) + ".doc", "\ufeff" + summaryHtml(d), "application/msword"); break; }
       case "print": window.print(); break;
       case "docdel": if (await confirmBox("Xóa đề cương?", "Bản tóm tắt của đề cương này sẽ bị xóa.", "Xóa đề cương")) { u.docs = u.docs.filter(x => x.id !== el.dataset.id); save(); toast("Đã xóa đề cương.", "ok"); location.hash = "#/on-tap"; } break;
-      case "accent": setCustom({ accent: el.dataset.v }, true); break;
+      case "accent": pickAccent(el.dataset.v); break;
       case "bg": setCustom({ bg: el.dataset.v }, true); break;
       case "fsize": setCustom({ font: el.dataset.v }, true); break;
       case "bgdel": delete u.bgImage; setCustom({ bg: custom(u).bg === "image" ? "default" : custom(u).bg }, true); toast("Đã xóa ảnh nền.", "ok"); break;
-      case "cureset": delete u.bgImage; u.settings.custom = { ...DEF_CUSTOM }; save(); applyTheme(); rerender(); toast("Đã khôi phục giao diện mặc định.", "ok"); break;
+      case "cureset": delete u.bgImage; u.settings.custom = { ...DEF_CUSTOM }; delete u.settings.accentPicked; save(); applyTheme(); rerender(); toast("Đã khôi phục giao diện mặc định.", "ok"); break;
       case "goal": u.settings.goal = +el.dataset.v; save(); rerender(); toast("Đã đặt mục tiêu " + el.dataset.v + " XP mỗi ngày.", "ok"); break;
-      case "theme": u.settings.theme = el.dataset.v; localStorage.setItem("mq_theme", el.dataset.v); save(); rerender(); break;
+      
       case "reset": if (await confirmBox("Xóa tiến độ học?", "Toàn bộ XP, chuỗi ngày, huy hiệu và kết quả bài làm sẽ bị xóa. Không thể khôi phục.", "Xóa tiến độ")) { u.progress = {}; u.attempts = []; u.xpLog = {}; u.badges = {}; u.goalHit = false; save(); toast("Đã xóa tiến độ học.", "ok"); rerender(); } break;
       case "delacc": if (await confirmBox("Xóa tài khoản?", "Tài khoản và mọi dữ liệu học tập sẽ bị xóa vĩnh viễn.", "Xóa tài khoản")) { if (u.cloud) { try { await CL.deleteAccount(); } catch (x) { toast(x.message, "err"); break; } CL.forget(u.id); DB = load(); } DB.users = DB.users.filter(x => x.id !== u.id); save(); localStorage.removeItem(SKEY); toast("Đã xóa tài khoản."); location.hash = "#/dang-nhap"; } break;
       case "logout": rdClose(); if (BOOK.win) { try { BOOK.win.close(); } catch (x) { /* bỏ qua */ } BOOK.win = null; renderDock(); }
@@ -1259,7 +1327,7 @@ ${chunk}
     if (!me()) return;
     if (e.target.id === "p-name" && PF) { PF.name = e.target.value; return; }
     if (e.target.id === "p-exam" && PF) { PF.exam = e.target.value; return; }
-    if (e.target.id === "s-color") { const u = me(); u.settings.custom = Object.assign(custom(u), { accent: e.target.value }); applyTheme(); }
+    if (e.target.id === "s-color") { const u = me(); u.settings.accentPicked = 1; u.settings.custom = Object.assign(custom(u), { accent: e.target.value }); applyTheme(); }
     else if (e.target.id === "s-overlay") { const u = me(); u.settings.custom = Object.assign(custom(u), { overlay: e.target.value / 100 }); applyTheme(); }
   });
   document.addEventListener("change", async e => {

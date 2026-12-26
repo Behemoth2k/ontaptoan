@@ -423,3 +423,158 @@ button.uv-start { font: inherit; }
 .uv-sel-model { --sa: #15803d; --sb: #bbf7d0; --sc: #15803d; }
 [data-theme=dark] .uv-sel::before { opacity: .3; }
 @media (prefers-reduced-motion: reduce) { .uv-sel svg { transition: none; } }
+/* Bảng màu nhấn.
+   From Uiverse.io by Cobp - https://uiverse.io/Cobp/horrible-quail-18
+   MIT License, Copyright (c) Cobp (Fabio Cobb) */
+.uv-colors { display: flex; transform-style: preserve-3d; transform: perspective(1000px); padding: 6px 12px 6px 4px; }
+.uv-color { position: relative; flex-shrink: 0; width: 32px; height: 40px; border: none; outline: none; padding: 0; background: transparent; transition: 500ms cubic-bezier(.175,.885,.32,1.1); cursor: pointer; }
+.uv-color::after { position: absolute; content: ""; inset: 0; width: 40px; height: 40px; background-color: var(--color); border-radius: 6px; transform: scale(1.2); pointer-events: none; transition: 500ms cubic-bezier(.175,.885,.32,1.1); }
+.uv-color::before { position: absolute; content: attr(data-color); left: 65%; bottom: 52px; font-size: 8px; line-height: 12px; transform: translateX(-50%); padding: 2px .25rem; background: #fff; color: #0f172a; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: 500ms cubic-bezier(.175,.885,.32,1.1); z-index: 1; }
+.uv-color[aria-pressed="true"]::after { box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--text); }
+.uv-color:hover { transform: scale(1.5); z-index: 30; }
+.uv-color:hover::before, .uv-color:focus-visible::before { opacity: 1; visibility: visible; }
+.uv-color:active::after { transform: scale(1.1); }
+.uv-color:focus::before { content: "✅ Đã chép"; }
+.uv-color:hover + * { transform: scale(1.3); z-index: 20; }
+.uv-color:hover + * + * { transform: scale(1.15); z-index: 10; }
+.uv-color:has(+ *:hover) { transform: scale(1.3); z-index: 20; }
+.uv-color:has(+ * + *:hover) { transform: scale(1.15); z-index: 10; }
+
+/* Khung loading terminal (thay ô vuông nhảy).
+   From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/ugly-bullfrog-62
+   MIT License, Copyright (c) jeremyssocial (nr.bln) */
+.uv-term-box { display: flex; justify-content: center; padding: 12px 0 24px; }
+.uv-term { border: .1em solid #333; background: #1a1a1a; color: #0f0; font-family: "Courier New", Courier, monospace; font-size: 16px; padding: 1.5em 1em; width: 12em; box-shadow: 0 4px 8px rgba(0,0,0,.2); border-radius: 4px; position: relative; overflow: hidden; box-sizing: border-box; }
+.uv-term-head { position: absolute; top: 0; left: 0; right: 0; height: 1.5em; background: #333; border-radius: 4px 4px 0 0; padding: 0 .4em; display: flex; justify-content: space-between; align-items: center; }
+.uv-term-title { color: #eee; }
+.uv-term-dots i { display: inline-block; width: .6em; height: .6em; margin-left: .4em; border-radius: 50%; background: #e33; }
+.uv-term-dots i:nth-child(2) { background: #ee0; }
+.uv-term-dots i:nth-child(3) { background: #0b0; }
+.uv-term-text { display: inline-block; white-space: nowrap; overflow: hidden; border-right: .2em solid green; margin-top: 1.5em; width: 7.4em; vertical-align: bottom; animation: uv-type 4s steps(13) infinite, uv-caret .5s step-end infinite alternate; }
+@keyframes uv-type { 0%, 10% { width: 0; } 45%, 55% { width: 7.4em; } 90%, 100% { width: 0; } }
+@keyframes uv-caret { 50% { border-right-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .uv-color, .uv-color::after, .uv-color::before { transition: none; } .uv-term-text { animation: none; } }/* trang AI: khung loading rộng bằng nút giải bài (nút chừa 24px mỗi bên trong thẻ) */
+#f-solve + div .uv-term-box { padding-left: 44px; padding-right: 44px; }
+#f-solve + div .uv-term { width: 100%; }
+
+/* khung câu trả lời của AI: nền terminal (cùng màu khung loading), chữ sáng để dễ đọc */
+.card.uv-out, [data-theme=dark] .card.uv-out { --card: #1a1a1a; --text: #e6ffe6; --muted: #9fcf9f; --line: #333; --navy: #3dff3d; --blue: #3dff3d; --blue-l: #1f3320; --blue-xl: #242424;
+  position: relative; overflow: hidden; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: var(--text); padding-top: 52px; }
+.uv-out > .uv-term-head { height: 32px; padding: 0 12px; font-family: "Courier New", Courier, monospace; }
+.uv-out h2, .uv-out h3 { color: #3dff3d; }
+.uv-out .step { background: #242424; color: var(--text); }
+.uv-out .answer { background: #10240f; border-color: #1f7a1f; color: #7dff7d; }
+.uv-out-err { color: #ff8a8a; margin: 0; }
+.uv-out .btn.ghost { background: #242424; color: #7dff7d; border-color: #333; box-shadow: none; }
+/* khung trả lời dãn ra từ cỡ khung loading (hẹp 44px mỗi bên, cao khoảng 100px) */
+.card.uv-out.uv-grow { animation: uv-grow .6s cubic-bezier(.3,.8,.3,1) both; }
+@keyframes uv-grow { from { clip-path: inset(0 44px calc(100% - 100px) 44px round 4px); } to { clip-path: inset(0 0 0 0 round 4px); } }
+@media (prefers-reduced-motion: reduce) { .card.uv-out.uv-grow { animation: none; } }
+/* ---- Giao diện tối kiểu toán học: cùng tông với khung terminal, nền giấy kẻ ô có công thức mờ ---- */
+[data-theme=dark]{--bg:#0e1110;--card:#1a1a1a;--text:#e6ffe6;--muted:#9db8a0;--line:#2c3a2f;--navy:#8dffb0;--navy2:#14532d;--green-l:#10240f;--shadow:0 0 0 1px #000,0 8px 24px rgba(0,0,0,.35)}
+[data-theme=dark] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27480%27%20height%3D%27480%27%20viewBox%3D%270%200%20480%20480%27%3E%3Cg%20fill%3D%27%234ade80%27%20font-family%3D%27Cambria%2CTimes%20New%20Roman%2Cserif%27%20font-size%3D%2720%27%20font-style%3D%27italic%27%3E%3Ctext%20x%3D%2728%27%20y%3D%2752%27%3Ee%3Ctspan%20font-size%3D%2714%27%20dy%3D%27-9%27%3Ei%CF%80%3C%2Ftspan%3E%3Ctspan%20dy%3D%279%27%3E%20%2B%201%20%3D%200%3C%2Ftspan%3E%3C%2Ftext%3E%3Ctext%20x%3D%27280%27%20y%3D%2796%27%3E%E2%88%AB%20f(x)dx%3C%2Ftext%3E%3Ctext%20x%3D%2770%27%20y%3D%27200%27%3Esin%C2%B2x%20%2B%20cos%C2%B2x%20%3D%201%3C%2Ftext%3E%3Ctext%20x%3D%27320%27%20y%3D%27250%27%3E%E2%88%91%20n%20%3D%20n(n%2B1)%2F2%3C%2Ftext%3E%3Ctext%20x%3D%2736%27%20y%3D%27330%27%3Ea%C2%B2%20%2B%20b%C2%B2%20%3D%20c%C2%B2%3C%2Ftext%3E%3Ctext%20x%3D%27250%27%20y%3D%27400%27%3Elim%20(sin%20x)%2Fx%20%3D%201%3C%2Ftext%3E%3Ctext%20x%3D%27400%27%20y%3D%27170%27%20font-size%3D%2734%27%3E%CF%80%3C%2Ftext%3E%3Ctext%20x%3D%27190%27%20y%3D%27120%27%20font-size%3D%2730%27%3E%E2%88%9A2%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%27450%27%20font-size%3D%2730%27%3E%CE%94%3C%2Ftext%3E%3C%2Fg%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%234ade80%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M200%20260v80M165%20300h90M178%20270q22%2058%2044%200%27%2F%3E%3Cpath%20d%3D%27M380%20330l50%2070h-90z%27%2F%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27420%27%20r%3D%2728%27%2F%3E%3Cpath%20d%3D%27M70%20420l24-14%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:480px 480px}
+[data-theme=dark] body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(74,222,128,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.09) 1px,transparent 1px),linear-gradient(rgba(74,222,128,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.045) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+[data-theme=dark] .card{border-width:1px;border-radius:8px}
+[data-theme=dark] .logo{background:#1a1a1a;border:1px solid #3dff3d;color:#3dff3d;box-shadow:none}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#10240f,#1a1a1a);border:1px solid #1f7a1f;color:#e6ffe6}
+[data-theme=dark] .hero h1,[data-theme=dark] .hero h2{color:#8dffb0}
+[data-theme=dark] .hero .bar>i{background:#3dff3d}
+[data-theme=dark] .page-head h1::before{content:"∑ ";color:#3dff3d;font-family:Cambria,"Times New Roman",serif}
+[data-theme=dark] .uv-start{--button-col:#1a1a1a;--corner-col:#8dffb0}
+[data-theme=dark] .uv-start .uv-corner{fill:#3dff3d}
+/* Nút ☰ ẩn/hiện menu.
+   From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
+   MIT License, Copyright (c) Cevorob (Cevorob) */
+.uv-burger { position: fixed; z-index: 25; top: 20px; left: calc(var(--nav-w) - 50px); width: 36px; height: 30px; cursor: pointer; display: block; transition: left .25s ease-in-out; }
+.uv-burger input { position: absolute; opacity: 0; width: 0; height: 0; }
+.uv-burger span { display: block; position: absolute; height: 4px; width: 100%; background: var(--text); border-radius: 9px; left: 0; transform-origin: left center; transition: .25s ease-in-out; }
+.uv-burger span:nth-of-type(1) { top: 0; }
+.uv-burger span:nth-of-type(2) { top: 50%; transform: translateY(-50%); }
+.uv-burger span:nth-of-type(3) { top: 100%; transform: translateY(-100%); }
+.uv-burger input:checked ~ span:nth-of-type(1) { transform: rotate(45deg); top: 0; left: 5px; }
+.uv-burger input:checked ~ span:nth-of-type(2) { width: 0; opacity: 0; }
+.uv-burger input:checked ~ span:nth-of-type(3) { transform: rotate(-45deg); top: 28px; left: 5px; }
+.uv-burger input:focus-visible ~ span { outline: 2px solid var(--blue); outline-offset: 1px; }
+.side-shade { display: none; }
+.sidebar { transition: transform .25s ease-in-out, visibility .25s; }
+.main { transition: margin-left .25s ease-in-out, padding-left .25s ease-in-out; }
+@media (min-width: 901px) {
+  .shell.side-off .sidebar { transform: translateX(-100%); visibility: hidden; }
+  .shell.side-off .main { margin-left: 0; padding-left: 72px; margin-right: auto; }
+  .shell.side-off .uv-burger { left: 16px; }
+}
+@media (max-width: 900px) {
+  .uv-burger { top: 14px; left: 16px; }
+  .main { padding-top: 62px; }
+  .sidebar { display: flex; z-index: 40; width: min(280px, 82vw); padding-top: 60px; overflow-y: auto; transform: translateX(-100%); visibility: hidden; }
+  .shell.drawer .sidebar { transform: none; visibility: visible; }
+  .shell.drawer .side-shade { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.55); }
+  .shell.drawer .uv-burger { z-index: 41; }
+}
+@media print { .uv-burger, .side-shade { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .uv-burger, .uv-burger span, .sidebar, .main { transition: none; } }
+/* điện thoại: cột trang chủ không bị tên bài dài đẩy tràn màn hình */
+.cols > * { min-width: 0; }
+
+/* Công tắc 3D.
+   From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/bright-dolphin-91
+   MIT License, Copyright (c) Yaya12085 (Yaya Mohamed) */
+.uv-orb { position: relative; flex: none; display: inline-block; zoom: .55; }
+.uv-orb input { position: absolute; opacity: 0; width: 0; height: 0; }
+.uv-orb label { height: 60px; width: 120px; background-color: #fff; border-radius: 30px; box-shadow: inset 0 0 5px 4px #fff, inset 0 0 20px 1px rgba(0,0,0,.488), 10px 20px 30px rgba(0,0,0,.096), inset 0 0 0 3px rgba(0,0,0,.3); display: flex; align-items: center; cursor: pointer; position: relative; transition: transform .4s; }
+.uv-orb label:hover { transform: perspective(100px) rotateX(5deg) rotateY(-5deg); }
+.uv-orb input:checked ~ label:hover { transform: perspective(100px) rotateX(-5deg) rotateY(5deg); }
+.uv-orb label::before { position: absolute; content: ""; height: 40px; width: 40px; border-radius: 50%; background-color: #000; background-image: linear-gradient(130deg, #757272 10%, #fff 11%, #726f6f 62%); left: 10px; box-shadow: 0 2px 1px rgba(0,0,0,.3), 10px 10px 10px rgba(0,0,0,.3); transition: .4s; }
+.uv-orb input:checked ~ label::before { left: 70px; background-image: linear-gradient(315deg, #000 0%, #414141 70%); }
+.uv-orb input:focus-visible ~ label { outline: 5px solid var(--blue); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .uv-orb label, .uv-orb label::before { transition: none; } }
+
+/* nút ☰ nổi trên nội dung khi cuộn: lót nền để không đè lên chữ */
+@media (min-width: 901px) { .shell.side-off .uv-burger { background: var(--bg); box-shadow: 0 0 0 8px var(--bg); border-radius: 4px; } }
+@media (max-width: 900px) { .shell:not(.drawer) .uv-burger { background: var(--bg); box-shadow: 0 0 0 8px var(--bg); border-radius: 4px; } }
+
+/* Núm xoay chọn độ khó.
+   From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/grumpy-deer-99
+   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+.uv-dial-card { display: flex; align-items: center; gap: 40px; padding: 30px 20px 30px 42px; margin-bottom: 16px; }
+.uv-dial { --a: #0004, #fff4; --b: var(--a), var(--a), var(--a); --c: var(--b), var(--b), var(--b); display: flex; flex: none; position: relative; width: 60px; height: 60px; box-sizing: content-box;
+  background: conic-gradient(from -2deg, #efefff88, #00000088, #efefff88, #00000088, #efefff88), radial-gradient(var(--c), var(--c)), radial-gradient(circle at 12% 12%, #efefff, #9999a4);
+  background-size: calc(100% + 8px) calc(100% + 8px); background-position: -4px -4px; border: 4px solid #0005; border-radius: 50%; }
+.uv-dial input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+.uv-dial .dial { position: absolute; width: 26px; height: 4px; border-radius: 99px; background-color: #000b; top: calc(50% - 2px); left: calc(50% - 2px); transform-origin: 2px 50%; pointer-events: none; transition: .15s; animation: uv-owo .15s; }
+@keyframes uv-owo { 0% { transform: rotate(-60deg); } to { transform: rotate(0deg); } }
+.uv-dial label { position: absolute; width: 48px; height: 48px; top: 6px; left: 6px; cursor: pointer; border-radius: 50%; }
+.uv-dial:focus-within { outline: 3px solid var(--blue); outline-offset: 20px; }
+#uv-lv1:checked ~ .dial { transform: rotate(0deg); }
+#uv-lv1:checked ~ .l2 { z-index: 2; }
+#uv-lv2:checked ~ .l3 { z-index: 2; }
+#uv-lv3:checked ~ .l4 { z-index: 2; }
+#uv-lv4:checked ~ .l5 { z-index: 2; }
+#uv-lv5:checked ~ .l6 { z-index: 2; }
+#uv-lv6:checked ~ .l1 { z-index: 2; }
+#uv-lv2:checked ~ .dial { transform: rotate(60deg); animation: none; }
+#uv-lv3:checked ~ .dial { transform: rotate(120deg); animation: none; }
+#uv-lv4:checked ~ .dial { transform: rotate(180deg); animation: none; }
+#uv-lv5:checked ~ .dial { transform: rotate(240deg); animation: none; }
+#uv-lv6:checked ~ .dial { transform: rotate(300deg); animation: none; }
+.uv-dial .notch { position: absolute; top: 50%; left: 50%; width: 8px; height: 1px; background-color: var(--text); transform: translate(-50%) rotate(calc((var(--n) - 1) * 60deg)) translateX(38px); counter-reset: section; }
+.uv-dial .notch::before { content: counter(section); position: absolute; counter-set: section var(--n); color: var(--text); transform: translate(12px, -50%) rotate(calc((var(--n) - 1) * -60deg)); font-size: 12px; }
+#uv-level-text { font-weight: 800; color: var(--navy); margin: 2px 0; }
+.stage[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .uv-dial .dial { transition: none; animation: none; } }
+/* Màn hình chờ lúc mở web.
+   From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/pretty-treefrog-77
+   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+.uv-splash { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: #0e1110; animation: uv-splash-out .3s ease 1.5s forwards; }
+@keyframes uv-splash-out { to { opacity: 0; visibility: hidden; } }
+.uv-you { display: flex; margin: .25em 0; }
+.uv-you-defs { position: absolute; }
+.uv-you-gap { width: .5em; }
+.uv-dash { animation: uv-dash-array 2s ease-in-out infinite, uv-dash-offset 2s linear infinite; }
+.uv-spin { animation: uv-spin-array 2s ease-in-out infinite, uv-spin 8s ease-in-out infinite, uv-dash-offset 2s linear infinite; transform-origin: center; }
+@keyframes uv-dash-array { 0% { stroke-dasharray: 0 1 359 0; } 50% { stroke-dasharray: 0 359 1 0; } 100% { stroke-dasharray: 359 1 0 0; } }
+@keyframes uv-spin-array { 0% { stroke-dasharray: 270 90; } 50% { stroke-dasharray: 0 360; } 100% { stroke-dasharray: 270 90; } }
+@keyframes uv-dash-offset { 0% { stroke-dashoffset: 365; } 100% { stroke-dashoffset: 5; } }
+@keyframes uv-spin { 0% { rotate: 0deg; } 12.5%, 25% { rotate: 270deg; } 37.5%, 50% { rotate: 540deg; } 62.5%, 75% { rotate: 810deg; } 87.5%, 100% { rotate: 1080deg; } }
+@media print { .uv-splash { display: none; } }
+@media (prefers-reduced-motion: reduce) { .uv-dash, .uv-spin { animation: none; } }
