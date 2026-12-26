@@ -376,3 +376,13 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 .mq-loader.mini{display:inline-block;zoom:.3;margin:0;vertical-align:middle} /* bản nhỏ nằm trong nút */
 @keyframes mq-jump{15%{border-bottom-right-radius:3px}25%{transform:translateY(9px) rotate(22.5deg)}50%{transform:translateY(18px) scale(1,.9) rotate(45deg);border-bottom-right-radius:40px}75%{transform:translateY(9px) rotate(67.5deg)}100%{transform:translateY(0) rotate(90deg)}}
 @keyframes mq-shadow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.2,1)}}
+
+/* From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/odd-squid-52
+   MIT License, Copyright (c) andrew-demchenk0 (A) */
+.uv-set{display:flex;justify-content:center;align-items:center;flex:none;padding:6px 12px;gap:8px;height:36px;width:120px;background:#5e41de33;border-radius:20px;cursor:pointer}
+.uv-set-label{line-height:20px;font-size:17px;color:#5D41DE;font-family:sans-serif;letter-spacing:1px;white-space:nowrap}
+.uv-set:hover{background:#5e41de4d}
+.uv-set:hover .uv-set-icon{animation:uv-gear 2s linear infinite}
+@keyframes uv-gear{to{transform:rotate(360deg)}}
+[data-theme=dark] .uv-set-label{color:#c9bcff}
+[data-theme=dark] .uv-set-icon g{stroke:#c9bcff}
