@@ -881,7 +881,7 @@
   /* --- đề cương: tóm tắt & tạo đề (thuật toán trích ý chính, không dùng AI) --- */
   const STOP = new Set("và của là có cho các một những được trong khi thì với này đó để không như từ đến ra vào theo về cũng nên nếu hay hoặc bởi vì do sẽ đã đang tại trên dưới lên xuống mà rằng thế nào gì thường mỗi mọi rất còn nhưng sau trước bằng cả tất làm hơn nhau đều bị phải cần ta em bạn".split(" "));
   const TOK = /[\p{L}\p{N}]+(?:[.,][\p{N}]+)?/gu;
-  const cleanText = t => t.replace(/\r/g, "").replace(/[\u00ad\u200b]/g, "").replace(/[$*`#_~|]/g, " ").replace(/[ \t\u00a0]+/g, " ");
+  const cleanText = t => t.replace(/\r/g, "").replace(/[\u00ad\u200b\uE000-\uF8FF]/g, "").replace(/[$*`#_~|]/g, " ").replace(/[ \t\u00a0]+/g, " ");
   const isNum = w => /^\d/.test(w);
 
   function analyze(raw, title, opts) {
@@ -1005,6 +1005,8 @@ ${chunk}
       try { return await aiAnalyze(raw, title, opts, cfg, say); }
       catch (e) { say && say(AI[cfg.provider].name + " gặp lỗi (" + e.message + "). Chuyển sang tóm tắt tự động…", "err"); await new Promise(r => setTimeout(r, 1800)); }
     }
+    const exam = !(opts && opts.book) && window.MQExam && window.MQExam(raw, title);
+    if (exam) return exam;
     const r = analyze(raw, title, opts); r.ai = ""; return r;
   }
   /* --- đề cương: giao diện --- */
@@ -1039,11 +1041,11 @@ ${chunk}
     const d = (u.docs || []).find(x => x.id === id); if (!d) return null;
     const s = d.summary;
     return shell("on-tap", `<div class="crumb"><a href="#/on-tap">Ôn tập</a> › Đề cương</div>
-      <div class="page-head"><h1>${esc(d.title)}</h1><p>${s.stats.sections} phần · ${s.stats.sentences} câu văn · ${s.sections.reduce((a, x) => a + x.points.length, 0)} ý chính</p></div>
-      <div class="alert" style="background:var(--orange-l);color:#b86e00">${d.ai ? "Bản tóm tắt do " + esc(d.ai === true ? "AI" : d.ai) + " tạo từ nội dung bạn tải lên. AI có thể sai sót, hãy đối chiếu với tài liệu gốc." : "Đây chỉ là các câu được trích nguyên văn từ tệp (không dùng AI), nên không có câu trả lời cho các yêu cầu trong đề cương. Muốn có câu trả lời, hãy thêm khóa AI trong Cài đặt rồi xóa bản này và tải lại tệp."}</div>
+      <div class="page-head"><h1>${esc(d.title)}</h1><p>${s.exam ? `${s.exam.de ? s.exam.de + " đề · " : ""}${s.exam.cau} câu hỏi · ${s.exam.chuDe} chủ đề, xếp từ nhiều câu đến ít câu` : `${s.stats.sections} phần · ${s.stats.sentences} câu văn · ${s.sections.reduce((a, x) => a + x.points.length, 0)} ý chính`}</p></div>
+      <div class="alert" style="background:var(--orange-l);color:#b86e00">${s.exam ? "Bảng ôn tập: đề có bao nhiêu câu thuộc chủ đề nào, cần nhớ gì. Đề không được chép lại vì công thức trong PDF hay bị vỡ, hãy xem câu hỏi ở tệp gốc. Phân loại tự động nên có thể lệch vài câu." : d.ai ? "Bản tóm tắt do " + esc(d.ai === true ? "AI" : d.ai) + " tạo từ nội dung bạn tải lên. AI có thể sai sót, hãy đối chiếu với tài liệu gốc." : "Đây chỉ là các câu được trích nguyên văn từ tệp (không dùng AI), nên không có câu trả lời cho các yêu cầu trong đề cương. Muốn có câu trả lời, hãy thêm khóa AI trong Cài đặt rồi xóa bản này và tải lại tệp."}</div>
       <div class="btn-row" style="margin:0 0 16px">
         <button class="btn ghost sm" data-act="dl-sum" data-id="${d.id}">⬇️ Tóm tắt (.txt)</button><button class="btn ghost sm" data-act="dl-doc" data-id="${d.id}">⬇️ Tóm tắt (.doc)</button><button class="btn ghost sm" data-act="print">🖨️ In / Lưu PDF</button><button class="btn danger sm" data-act="docdel" data-id="${d.id}">Xóa</button></div>
-      <div class="cols"><div>${s.sections.map(x => `<div class="card"><h2>${esc(x.heading)}</h2><ul style="padding-left:20px;margin:0">${x.points.map(p => `<li style="margin:8px 0">${fmt(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="cols"><div>${s.sections.map(x => `<div class="card"><h2>${esc(x.heading)}</h2><ul style="padding-left:20px;margin:0">${x.points.map(p => `<li style="margin:8px 0">${fmt(p)}</li>`).join("")}</ul>${x.lesson ? `<a class="btn ghost sm" style="margin-top:8px" href="#/bai-hoc/${x.lesson}">Ôn bài này</a>` : ""}</div>`).join("")}</div>
       <div class="sticky"><div class="card"><h3>🔑 Từ khóa</h3><div class="chips">${s.keywords.map(k => `<span class="pill">${fmt(k)}</span>`).join("") || '<span class="muted small">Không có</span>'}</div></div>
         ${s.formulas.length ? `<div class="card"><h3>🧮 Công thức / biểu thức</h3>${s.formulas.map(x => `<div class="step">${fmt(x)}</div>`).join("")}</div>` : ""}
         ${s.defs.length ? `<div class="card"><h3>📖 Định nghĩa & khái niệm</h3>${s.defs.map(x => `<div class="step">${esc(x)}</div>`).join("")}</div>` : ""}</div></div>`);
