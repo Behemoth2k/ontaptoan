@@ -209,9 +209,7 @@ button,input,select{font:inherit;color:inherit}
 .toast.ok{background:var(--green)}.toast.err{background:var(--red)}
 .modal-bg{position:fixed;inset:0;background:rgba(7,16,40,.55);display:grid;place-items:center;z-index:90;padding:16px}
 .modal{background:var(--card);border-radius:var(--r);padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
-.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 .loading-page{min-height:50vh;display:grid;place-items:center}
-.loading-page .spinner{border-color:var(--line);border-top-color:var(--blue);width:36px;height:36px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;padding:30px 10px;color:var(--muted)}
 .empty .e{font-size:2.6rem}
@@ -368,12 +366,23 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 @keyframes uv-anim{50%{transform:rotateX(60deg)}}
 .uv-start:active{--corner-dist:16px}
 [data-theme=dark] .uv-start .uv-corner{fill:#e8e8e8} /* góc màu tối sẽ chìm trên nền tối */
-/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
-   MIT License, Copyright (c) adamgiebl (Adam Giebl) */
-.ai-dots{display:flex;align-items:center;justify-content:center;width:100%;padding:24px 0}
-.ai-dot{height:20px;width:20px;margin-right:10px;border-radius:10px;background-color:#b3d4fc;animation:ai-pulse 1.5s infinite ease-in-out}
-.ai-dot:last-child{margin-right:0}
-.ai-dot:nth-child(1){animation-delay:-.3s}
-.ai-dot:nth-child(2){animation-delay:-.1s}
-.ai-dot:nth-child(3){animation-delay:.1s}
-@keyframes ai-pulse{0%,100%{transform:scale(.8);background-color:#b3d4fc;box-shadow:0 0 0 0 rgba(178,212,252,.7)}50%{transform:scale(1.2);background-color:#6793fb;box-shadow:0 0 0 10px rgba(178,212,252,0)}}
+
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/white-cat-50
+   MIT License, Copyright (c) alexruix (Alex Ruiz) */
+.mq-load-box{padding:16px 0 32px}
+.mq-loader{width:48px;height:48px;margin:auto;position:relative}
+.mq-loader::before{content:"";width:48px;height:5px;background:#f0808050;position:absolute;top:60px;left:0;border-radius:50%;animation:mq-shadow .5s linear infinite}
+.mq-loader::after{content:"";width:100%;height:100%;background:#f08080;position:absolute;top:0;left:0;border-radius:4px;animation:mq-jump .5s linear infinite}
+.mq-loader.mini{display:inline-block;zoom:.3;margin:0;vertical-align:middle} /* bản nhỏ nằm trong nút */
+@keyframes mq-jump{15%{border-bottom-right-radius:3px}25%{transform:translateY(9px) rotate(22.5deg)}50%{transform:translateY(18px) scale(1,.9) rotate(45deg);border-bottom-right-radius:40px}75%{transform:translateY(9px) rotate(67.5deg)}100%{transform:translateY(0) rotate(90deg)}}
+@keyframes mq-shadow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.2,1)}}
+
+/* From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/odd-squid-52
+   MIT License, Copyright (c) andrew-demchenk0 (A) */
+.uv-set{display:flex;justify-content:center;align-items:center;flex:none;padding:6px 12px;gap:8px;height:36px;width:120px;background:#5e41de33;border-radius:20px;cursor:pointer}
+.uv-set-label{line-height:20px;font-size:17px;color:#5D41DE;font-family:sans-serif;letter-spacing:1px;white-space:nowrap}
+.uv-set:hover{background:#5e41de4d}
+.uv-set:hover .uv-set-icon{animation:uv-gear 2s linear infinite}
+@keyframes uv-gear{to{transform:rotate(360deg)}}
+[data-theme=dark] .uv-set-label{color:#c9bcff}
+[data-theme=dark] .uv-set-icon g{stroke:#c9bcff}
