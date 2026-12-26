@@ -587,3 +587,46 @@ button.uv-start { font: inherit; }
 .uv-splash { flex-direction: column; gap: 18px; background-color: #0e1110; background-image: linear-gradient(rgba(74,222,128,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(74,222,128,.09) 1px, transparent 1px); background-size: 24px 24px; }
 .uv-you { filter: drop-shadow(0 0 8px rgba(61,255,61,.45)); }
 .uv-splash-sub { margin: 0; color: #8dffb0; font-family: "Courier New", Courier, monospace; font-size: 1.05rem; font-weight: 700; letter-spacing: .18em; }
+/* Nút thanh trượt ở mục Cài đặt.
+   From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/splendid-panda-48
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+.nav-item.nav-set { padding-top: 4px; padding-bottom: 4px; padding-left: 6px; }
+.uv-filter { width: 50px; height: 50px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,.192); background: #efefef; box-shadow: 0 10px 10px rgba(0,0,0,.021); transition: all .3s; }
+.uv-filter svg { height: 16px; fill: rgb(77,77,77); transition: all .3s; }
+.nav-set:hover .uv-filter, .nav-set:focus-visible .uv-filter { box-shadow: 0 10px 10px rgba(0,0,0,.11); background-color: rgb(59,59,59); }
+.nav-set:hover .uv-filter svg, .nav-set:focus-visible .uv-filter svg { fill: #fff; }
+@media (prefers-reduced-motion: reduce) { .uv-filter, .uv-filter svg { transition: none; } }/* mục Cài đặt: bỏ nền ô, chỉ còn biểu tượng theo màu chữ của mục */
+.nav-item.nav-set { padding: 12px 14px; }
+.uv-filter, .nav-set:hover .uv-filter, .nav-set:focus-visible .uv-filter { width: 26px; height: 26px; background: transparent; border: 0; box-shadow: none; }
+.uv-filter svg, .nav-set:hover .uv-filter svg, .nav-set:focus-visible .uv-filter svg { height: 20px; fill: currentColor; }
+
+/* Nút cơ khí cho mọi .btn.
+   From Uiverse.io by SupportHotline - https://uiverse.io/SupportHotline/odd-wasp-42
+   MIT License, Copyright (c) SupportHotline (Support Hotline) */
+body .btn.btn.btn { --color-back: #1c2124; background: var(--color-back); color: #d0a756; border: solid 2px #030f14; border-radius: .5em; font-weight: 700; font-size: 18px; padding: .7em 1.7em; outline: none; transform: none; filter: none; transition: all .3s; user-select: none;
+  box-shadow: inset 0 -6px 18px -6px rgba(3,15,20,0), inset rgba(54,69,75,1) -1px -1px 6px 0, inset 12px 0 12px -6px rgba(3,15,20,0), inset -12px 0 12px -6px rgba(3,15,20,0), rgba(54,69,75,1) -1px -1px 6px 0; }
+body .btn.btn.btn.sm { font-size: 14px; padding: .6em 1.2em; }
+body .btn.btn.btn:hover { box-shadow: inset 0 -6px 18px -6px rgba(3,15,20,1), inset 0 6px 18px -6px rgba(3,15,20,1), inset 12px 0 12px -6px rgba(3,15,20,0), inset -12px 0 12px -6px rgba(3,15,20,0), -1px -1px 6px 0 rgba(54,69,75,1); }
+body .btn.btn.btn:active { box-shadow: inset 0 -12px 12px -6px rgba(3,15,20,1), inset 0 12px 12px -6px rgba(3,15,20,1), inset 12px 0 12px -6px rgba(3,15,20,1), inset -12px 0 12px -6px rgba(3,15,20,1), -1px -1px 6px 0 rgba(54,69,75,1); }
+body .btn.btn.btn.danger { color: #ff8a8a; }
+body .btn.btn.btn:focus-visible { outline: 2px solid #d0a756; outline-offset: 2px; }
+.mech-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: auto; transition: all .3s; }
+.btn:hover > .mech-text { transform: scale(.9); }
+.btn:active > .mech-text { transform: scale(.8); }
+.btn:disabled > .mech-text { transform: none; }
+@media (prefers-reduced-motion: reduce) { body .btn.btn.btn, .mech-text { transition: none; } }
+/* nút cơ khí theo tông của web: xanh lá như khung terminal */
+body .btn.btn.btn { --color-back: #12301a; color: #b6ffcb; border: 1px solid #2f9e4f; border-radius: 8px; font-family: "Courier New", Courier, monospace; letter-spacing: .04em;
+  box-shadow: inset 0 -3px 0 0 #1f7a3a, inset 0 0 0 0 rgba(3,20,8,0), 0 0 10px rgba(61,255,61,.12); }
+body .btn.btn.btn:hover { border-color: #3dff3d; color: #e6ffe6; box-shadow: inset 0 -6px 14px -6px rgba(2,14,6,1), inset 0 6px 14px -6px rgba(2,14,6,1), 0 0 14px rgba(61,255,61,.35); }
+body .btn.btn.btn:active { box-shadow: inset 0 -12px 12px -6px rgba(2,14,6,1), inset 0 12px 12px -6px rgba(2,14,6,1), inset 12px 0 12px -6px rgba(2,14,6,1), inset -12px 0 12px -6px rgba(2,14,6,1), 0 0 6px rgba(61,255,61,.2); }
+body .btn.btn.btn.ghost { --color-back: #1a1a1a; color: #8dffb0; border-color: #2c3a2f; box-shadow: inset 0 -3px 0 0 #2c3a2f; }
+body .btn.btn.btn.ghost:hover { border-color: #3dff3d; box-shadow: inset 0 -6px 14px -6px #000, inset 0 6px 14px -6px #000, 0 0 10px rgba(61,255,61,.25); }
+body .btn.btn.btn.danger { --color-back: #2a1214; color: #ffb3b3; border-color: #a33; box-shadow: inset 0 -3px 0 0 #7a2020; }
+body .btn.btn.btn.danger:hover { border-color: #ff6b6b; box-shadow: inset 0 -6px 14px -6px #120405, inset 0 6px 14px -6px #120405, 0 0 12px rgba(255,90,90,.3); }
+body .btn.btn.btn:focus-visible { outline: 2px solid #3dff3d; }/* Consolas hiện dấu tiếng Việt rõ hơn Courier New ở cỡ nhỏ */
+body .btn.btn.btn { font-family: Consolas, "Courier New", monospace; }
+/* mọi nút một cỡ: cao 46px, rộng tối thiểu 200px */
+body .btn.btn.btn, body .btn.btn.btn.sm { min-height: 46px; min-width: min(200px, 100%); font-size: 15px; padding: .6em 1.2em; }
+/* trong lưới đã có khoảng cách riêng, không cộng thêm lề trên làm lệch hàng */
+.grid > .card + .card { margin-top: 0; }

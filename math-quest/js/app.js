@@ -216,8 +216,21 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && SIDE.drawer) setSide(false); });
   phone.addEventListener("change", () => { SIDE.drawer = false; syncSide(); });
 
+  /* Nút thanh trượt ở mục Cài đặt. From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/splendid-panda-48
+     MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+  const filterIcon = '<span class="uv-filter" aria-hidden="true"><svg viewBox="0 0 512 512" height="1em"><path d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z"/></svg></span>';
+
+  /* Nút cơ khí. From Uiverse.io by SupportHotline - https://uiverse.io/SupportHotline/odd-wasp-42
+     MIT License, Copyright (c) SupportHotline (Support Hotline).
+     Bọc chữ của mọi .btn (kể cả nút tạo sau) để chữ thu nhỏ khi rê và bấm. */
+  const wrapButtons = () => document.querySelectorAll(".btn").forEach(b => {
+    if (b.querySelector(":scope > .mech-text")) return;
+    const t = document.createElement("span"); t.className = "mech-text"; t.append(...b.childNodes); b.append(t);
+  });
+  new MutationObserver(wrapButtons).observe(document.body, { childList: true, subtree: true });
+
   function shell(active, inner) {
-    const side = NAV.map(n => `<a class="nav-item ${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
+    const side = NAV.map(n => `<a class="nav-item ${n[0] === "cai-dat" ? "nav-set " : ""}${active === n[0] ? "active" : ""}" href="#/${n[0]}">${n[0] === "cai-dat" ? filterIcon : `<span class="ic">${n[1]}</span>`}${n[2]}</a>`).join("");
     const bottom = NAV.filter(n => n[0] !== "cai-dat").map(n => `<a class="${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
     return `<div class="shell${sideClass()}">${burger()}<div class="side-shade" data-side-close></div><aside class="sidebar"><div class="brand"><div class="logo">∑</div>MATH QUEST</div>${side}<div class="side-foot">Toán lớp 11</div></aside><main class="main" id="main">${inner}</main><nav class="bottomnav" aria-label="Điều hướng chính">${bottom}</nav></div>`;
   }
@@ -586,11 +599,6 @@
         
         <div class="srow"><div class="t"><b>Cỡ chữ</b></div><div class="seg">${[["s", "Nhỏ"], ["m", "Vừa"], ["l", "Lớn"]].map(f => `<button data-act="fsize" data-v="${f[0]}" class="${cu.font === f[0] ? "on" : ""}">${f[1]}</button>`).join("")}</div></div>
         <div class="srow"><div class="t"><b>Khôi phục giao diện mặc định</b></div><button class="btn ghost sm" data-act="cureset">Khôi phục</button></div></div>
-      <div class="card"><h2>🤖 AI tóm tắt</h2><p class="muted small" style="margin-top:0">Dán khóa API của bạn (lấy tại ${AI[aiCfg().provider].site}) để ${AI[aiCfg().provider].name} tóm tắt đề cương và sách. Khi bật, nội dung bạn tải lên được gửi tới ${AI[aiCfg().provider].company}. ${aiCfg().provider === "groq" ? "Gói miễn phí có giới hạn số lần gọi mỗi phút và mỗi ngày, nên tài liệu dài sẽ chậm." : "Chi phí tính vào tài khoản API của bạn; khóa API trả phí riêng, không đi kèm gói ChatGPT Plus."} Khóa chỉ lưu trong trình duyệt này; chỉ nên dùng trên máy cá nhân.</p><div id="ai-alert"></div>
-        <div class="field"><label for="s-aiprov">Dịch vụ</label>${uvSelect("prov", "s-aiprov", Object.entries(AI).map(([k, v]) => `<option value="${k}" ${aiCfg().provider === k ? "selected" : ""}>${v.name} (${v.company})</option>`).join(""), "uv-sel-wide")}</div>
-        <div class="field"><label for="s-aikey">Khóa API ${aiCfg().key ? '<span class="pill green">Đã lưu …' + esc(aiCfg().key.slice(-4)) + "</span>" : '<span class="pill gray">Chưa bật</span>'}</label><input class="input" id="s-aikey" type="password" autocomplete="off" placeholder="${AI[aiCfg().provider].hint}" spellcheck="false"></div>
-        <div class="field"><label for="s-aimodel">Mô hình</label>${uvSelect("model", "s-aimodel", AI[aiCfg().provider].models.map(m => `<option value="${m[0]}" ${aiCfg().model === m[0] ? "selected" : ""}>${esc(m[1])}</option>`).join(""), "uv-sel-wide")}</div>
-        <div class="btn-row" style="margin-top:0"><button class="btn sm" data-act="ai-save">Lưu</button><button class="btn ghost sm" data-act="ai-test">Kiểm tra kết nối</button>${aiCfg().key ? '<button class="btn ghost sm" data-act="ai-clear">Xóa khóa</button>' : ""}</div></div>
       <div class="card"><h2>Giao diện & ngôn ngữ</h2>
         <div class="srow"><div class="t"><b>Giao diện sáng</b><span class="small muted">Bật là nền sáng, tắt là nền tối</span></div>${themeSwitch(s.theme)}</div>
         <div class="srow"><div class="t"><b>Ngôn ngữ</b><span class="small muted">Các ngôn ngữ khác sẽ được bổ sung sau</span></div>${uvSelect("lang", "s-lang", "<option>Tiếng Việt</option>")}</div></div>
@@ -999,12 +1007,13 @@
     anthropic: { name: "Claude", company: "Anthropic", hint: "sk-ant-…", site: "console.anthropic.com", key: /^sk-ant-[\w-]{20,}$/,
       models: [["claude-sonnet-5-5", "Claude Sonnet 5.5"], ["claude-haiku-5-5", "Claude Haiku 5.5 (rẻ)"], ["claude-opus-5-5", "Claude Opus 5.5 (đắt)"]] }
   };
+  try { localStorage.removeItem("mq_ai"); } catch (e) { /* bỏ qua */ } // không còn chỗ quản lý khóa API nên xóa khóa đã lưu
   function aiStore() {
     let c = {}; try { c = JSON.parse(localStorage.getItem("mq_ai")) || {}; } catch (e) { /* bỏ qua */ }
     if (c.key) c = { provider: "anthropic", anthropic: { key: c.key, model: c.model } }; /* cấu hình cũ */
     return c;
   }
-  const aiCfg = () => { const c = aiStore(), provider = AI[c.provider] ? c.provider : "groq", p = c[provider] || {}, ms = AI[provider].models; return { provider, key: p.key || "", model: ms.some(m => m[0] === p.model) ? p.model : ms[0][0] }; };
+  const aiCfg = () => { const c = aiStore(), provider = AI[c.provider] ? c.provider : "groq", p = c[provider] || {}, ms = AI[provider].models; return { provider, key: "", /* đã bỏ mục AI tóm tắt: không gửi tài liệu ra ngoài */ model: ms.some(m => m[0] === p.model) ? p.model : ms[0][0] }; };
   function aiWrite(provider, patch) { const c = aiStore(); c.provider = provider; if (patch !== undefined) { if (patch) c[provider] = patch; else delete c[provider]; } localStorage.setItem("mq_ai", JSON.stringify(c)); }
   async function aiCall(cfg, prompt) {
     const info = AI[cfg.provider], openai = cfg.provider !== "anthropic";
@@ -1080,7 +1089,7 @@ ${chunk}
   function viewDocsTab(u) {
     const docs = u.docs || [];
     const list = docs.length ? docs.map(d => `<div class="card flat" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px"><div style="font-size:2rem">📄</div><div style="flex:1;min-width:200px"><b>${esc(d.title)}</b><div class="small muted">${esc(d.file || "Văn bản dán")} · ${new Date(d.created).toLocaleDateString("vi-VN")} · ${d.summary.sections.length} phần${d.ai ? " · 🤖 AI" : ""}</div></div><a class="btn sm" href="#/de-cuong/${d.id}">Xem tóm tắt</a></div>`).join("") : '<div class="empty"><div class="e">📄</div>Chưa có đề cương nào. Tải tệp hoặc dán nội dung vào biểu mẫu phía trên.</div>';
-    return `<form class="card" id="f-doc" novalidate><h2>Tải đề cương lên</h2><p class="muted small" style="margin-top:0">Hỗ trợ PDF (có chữ), DOCX, TXT, MD. ${aiCfg().key ? "Nội dung sẽ được gửi tới " + AI[aiCfg().provider].company + " để " + AI[aiCfg().provider].name + " tóm tắt." : "Chưa bật AI: ứng dụng chỉ trích ý chính ngay trên máy bạn. Muốn AI tóm tắt (có lựa chọn miễn phí), hãy thêm khóa API trong <a href=\"#/cai-dat\">Cài đặt</a>."}</p><div id="doc-alert"></div>
+    return `<form class="card" id="f-doc" novalidate><h2>Tải đề cương lên</h2><p class="muted small" style="margin-top:0">Hỗ trợ PDF (có chữ), DOCX, TXT, MD. Ứng dụng tóm tắt ngay trên máy bạn, không gửi tài liệu đi đâu.</p><div id="doc-alert"></div>
       <div class="field"><label for="d-title">Tên đề cương</label><input class="input" id="d-title" maxlength="80" placeholder="Vd: Đề cương Toán 12 – HK1"></div>
       <div class="field"><label for="d-file">Chọn tệp</label><input class="input" id="d-file" type="file" accept=".pdf,.docx,.txt,.md,text/plain"></div>
       <div class="field"><label for="d-text">Hoặc dán nội dung đề cương</label><textarea class="input" id="d-text" rows="6" placeholder="Dán văn bản đề cương vào đây…"></textarea></div>
