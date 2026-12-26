@@ -387,3 +387,14 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 [data-theme=dark] .uv-set-label{color:#c9bcff}
 [data-theme=dark] .uv-set-icon g{stroke:#c9bcff}
 .chips[hidden], .field[hidden] { display: none; }
+
+/* hình minh họa ở trang AI */
+.fig { margin: 8px auto 12px; max-width: 320px; text-align: center; color: var(--muted); font-size: .85rem; }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig .e, .fig .a, .fig .o, .fig .s { stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.fig .s { fill: var(--blue-l); stroke-linejoin: round; }
+.fig .f { fill: var(--blue-l); stroke: none; }
+.fig .h { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+.fig .m { stroke: var(--blue); stroke-width: 2.2; }
+.fig .d { fill: var(--blue); }
+.fig text { fill: var(--text); font-size: 13px; font-weight: 600; }

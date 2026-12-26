@@ -1129,7 +1129,7 @@ ${chunk}
     if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null, busy: false });
     const o = SOLVE.out;
     const answer = !o || o.error ? "" : o.plain ? o.steps.map(t => `<p>${fmt(t)}</p>`).join("") + (o.lesson ? `<a class="btn ghost sm" href="#/bai-hoc/${o.lesson}">Mở bài học này</a>` : "") : o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("") + `<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div>`;
-    const result = SOLVE.busy ? thinking : !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${answer}</div>`;
+    const result = SOLVE.busy ? thinking : !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.fig || ""}${answer}</div>`;
     return shell("giai-bai", `<div class="page-head"><h1>AI Toán</h1><p>Hỏi lý thuyết hoặc nhập đề để xem lời giải. Chạy ngay trên máy, không cần khóa.</p></div>
       <form class="card" id="f-solve"><label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0"><div class="btn-row"><button class="btn">Hỏi</button></div></form>
       <div aria-live="polite">${result}</div>

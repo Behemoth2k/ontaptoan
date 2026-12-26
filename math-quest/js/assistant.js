@@ -59,7 +59,7 @@
         return calc("Số trung bình", ["Tổng $=" + num(sum) + "$, có $" + list.length + "$ số."], "$\\bar x=" + num(sum / list.length) + "$");
       }
     }
-    const geo = geometry(s, n); if (geo) return geo;
+    const geo = geometry(s, n) || geoFormula(s); if (geo) return geo;
     /* mũ, lôgarit, lượng giác cơ bản */
     if ((m = s.match(/^(?:giải\s+)?(?:phương trình\s+)?(\d+(?:\.\d+)?)\s*\^\s*x\s*=\s*(\d+(?:\.\d+)?)$/))) {
       const a = +m[1], b = +m[2];
@@ -90,7 +90,38 @@
     return null;
   }
 
-  const ANGLES = ["0", "\\dfrac{\\pi}{6}", "\\dfrac{\\pi}{4}", "\\dfrac{\\pi}{3}", "\\dfrac{\\pi}{2}", "\\dfrac{2\\pi}{3}", "\\dfrac{3\\pi}{4}", "\\dfrac{5\\pi}{6}", "\\pi"];
+  /* Hỏi công thức mà không cho số: [mẫu nhận hình, tên, {đại lượng: công thức}, chú thích, ví dụ]. Hình cụ thể đứng trước. */
+  const SHAPES = [
+    [/hình tròn|đường tròn/, "hình tròn", { "diện tích": "S=\\pi r^2", "chu vi": "C=2\\pi r" }, "$r$ là bán kính.", "diện tích hình tròn bán kính 5"],
+    [/(hình|khối|mặt) cầu/, "hình cầu", { "diện tích": "S=4\\pi r^2", "thể tích": "V=\\dfrac{4}{3}\\pi r^3" }, "$r$ là bán kính.", "thể tích khối cầu bán kính 3"],
+    [/lăng trụ/, "lăng trụ", { "thể tích": "V=B\\cdot h" }, "$B$ là diện tích đáy, $h$ là chiều cao."],
+    [/(hình|khối) trụ/, "hình trụ", { "diện tích": "S_{xq}=2\\pi rh,\\quad S_{tp}=2\\pi r(r+h)", "thể tích": "V=\\pi r^2h" }, "$r$ là bán kính đáy, $h$ là chiều cao."],
+    [/(hình|khối) nón/, "hình nón", { "diện tích": "S_{xq}=\\pi rl,\\quad S_{tp}=\\pi r(r+l)", "thể tích": "V=\\dfrac13\\pi r^2h" }, "$r$ là bán kính đáy, $h$ là chiều cao, $l$ là đường sinh."],
+    [/chóp cụt/, "chóp cụt", { "thể tích": "V=\\dfrac{h}{3}\\left(S+\\sqrt{SS'}+S'\\right)" }, "$S, S'$ là diện tích hai đáy, $h$ là chiều cao."],
+    [/chóp/, "hình chóp", { "thể tích": "V=\\dfrac13 B\\cdot h" }, "$B$ là diện tích đáy, $h$ là chiều cao."],
+    [/lập phương/, "hình lập phương", { "diện tích": "S_{tp}=6a^2", "thể tích": "V=a^3" }, "$a$ là cạnh.", "thể tích hình lập phương cạnh 4"],
+    [/hộp chữ nhật/, "hình hộp chữ nhật", { "diện tích": "S_{tp}=2(ab+bc+ca)", "thể tích": "V=abc" }, "$a, b, c$ là ba kích thước.", "thể tích hình hộp chữ nhật 2 3 4"],
+    [/hình vuông/, "hình vuông", { "diện tích": "S=a^2", "chu vi": "C=4a" }, "$a$ là cạnh.", "diện tích hình vuông cạnh 6"],
+    [/chữ nhật/, "hình chữ nhật", { "diện tích": "S=ab", "chu vi": "C=2(a+b)" }, "$a, b$ là chiều dài và chiều rộng.", "chu vi hình chữ nhật 3 5"],
+    [/tam giác đều/, "tam giác đều", { "diện tích": "S=\\dfrac{a^2\\sqrt3}{4}", "chu vi": "C=3a" }, "$a$ là cạnh."],
+    [/tam giác/, "tam giác", { "diện tích": "S=\\dfrac12 ah=\\dfrac12 ab\\sin C=\\sqrt{p(p-a)(p-b)(p-c)}", "chu vi": "C=a+b+c" }, "$h$ là chiều cao ứng với cạnh $a$, $p$ là nửa chu vi.", "diện tích tam giác 3 4 5"],
+    [/hình thang/, "hình thang", { "diện tích": "S=\\dfrac{(a+b)h}{2}" }, "$a, b$ là hai đáy, $h$ là chiều cao."],
+    [/hình thoi/, "hình thoi", { "diện tích": "S=\\dfrac12 d_1d_2", "chu vi": "C=4a" }, "$d_1, d_2$ là hai đường chéo, $a$ là cạnh."],
+    [/bình hành/, "hình bình hành", { "diện tích": "S=ah", "chu vi": "C=2(a+b)" }, "$h$ là chiều cao ứng với cạnh $a$."]
+  ];
+  function geoFormula(s, any) {
+    const wanted = ["diện tích", "chu vi", "thể tích"].filter(k => s.includes(k));
+    if (!wanted.length && !any) return null;
+    const shape = SHAPES.find(x => x[0].test(s)); if (!shape) return null;
+    const [, name, all, note, example] = shape;
+    const keys = wanted.filter(k => all[k]).length ? wanted.filter(k => all[k]) : Object.keys(all);
+    const lines = keys.map(k => "**" + k[0].toUpperCase() + k.slice(1) + ":** $" + all[k] + "$");
+    lines.push(note);
+    if (example) lines.push("Muốn tính ra số, hãy hỏi kèm số đo, ví dụ: " + example + ".");
+    return say("Công thức " + name, lines);
+  }
+
+  const ANGLES =["0", "\\dfrac{\\pi}{6}", "\\dfrac{\\pi}{4}", "\\dfrac{\\pi}{3}", "\\dfrac{\\pi}{2}", "\\dfrac{2\\pi}{3}", "\\dfrac{3\\pi}{4}", "\\dfrac{5\\pi}{6}", "\\pi"];
   const RAD = [0, 1 / 6, 1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 5 / 6, 1].map(k => k * Math.PI);
   function trig(f, rhs) {
     const txt = rhs.replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/sqrt(\d+)/g, "sqrt($1)");
@@ -140,6 +171,7 @@
         const formulas = l.formulas.map(f => "$" + f + "$");
         return say(l.title + " (lớp " + l.grade + ")", [l.intro, ...l.theory, ...formulas, "**Ghi nhớ:** " + l.note], { lesson: l.id });
       }
+      const g = geoFormula(s, true); if (g) return g;
       if (/không xác định/.test(r.error)) return r;
     }
     return { error: "Mình chưa trả lời được câu này. Mình chỉ biết Toán trong phạm vi bài học và các dạng ở bên dưới." };
