@@ -16,7 +16,7 @@
 
   function extras(s) {
     let m;
-    if (/^(xin chào|chào|hello|hi|alo)\b/.test(s)) return say("Xin chào", ["Mình giúp được: giải phương trình, đạo hàm, tích phân, bảng cửu chương, hình học cơ bản và giải thích lý thuyết Toán 10, 11, 12. Bạn hỏi đi!"]);
+    if (/^(xin chào|chào|hello|hi|alo)\b/.test(s)) return say("Xin chào", ["Mình giúp được: giải phương trình, đạo hàm, tích phân, bảng cửu chương, hình học cơ bản và giải thích lý thuyết Toán 11. Bạn hỏi đi!"]);
     if (/cửu chương/.test(s)) {
       const n = nums(s)[0];
       if (n !== undefined && Number.isInteger(n) && n >= 1 && n <= 100) return say("Bảng cửu chương " + n, table(n));

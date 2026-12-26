@@ -386,3 +386,4 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 @keyframes uv-gear{to{transform:rotate(360deg)}}
 [data-theme=dark] .uv-set-label{color:#c9bcff}
 [data-theme=dark] .uv-set-icon g{stroke:#c9bcff}
+.chips[hidden], .field[hidden] { display: none; }
