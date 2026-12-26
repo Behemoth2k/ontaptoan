@@ -233,7 +233,7 @@
     Object.entries(errs).forEach(([k, v]) => { const el = form.querySelector(`[data-err="${k}"]`); if (el) { el.textContent = v; const inp = el.previousElementSibling; if (inp) inp.classList.add("err"); } });
     return Object.keys(errs).length === 0;
   }
-  const busy = (btn, on, label) => { btn.disabled = on; btn.innerHTML = on ? '<span class="spinner"></span> Đang xử lý…' : label; };
+  const busy = (btn, on, label) => { btn.disabled = on; btn.innerHTML = on ? '<span class="mq-loader mini"></span> Đang xử lý…' : label; };
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   async function doLogin(form) {
@@ -372,6 +372,17 @@
   }
 
   /* ---------- trang 05: bài học ---------- */
+  /* From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/chatty-bear-80
+     MIT License, Copyright (c) dexter-st */
+  function startButton(href) {
+    let i = 0;
+    const letters = (word, cls) => [...word].map(c => `<span class="uv-letter ${cls}" style="--i:${i++}">${c}</span>`).join("");
+    const space = '<span class="uv-letter" style="--i:0">&nbsp;</span>';
+    const text = letters("bắt", "") + space + letters("đầu", "") + space + letters("\\", "uv-light") + space + letters("hôm", "uv-bold") + space + letters("nay", "uv-bold");
+    const path = "M11.4381 1L0 1V0L11.4381 1.78814e-07C12.6316 -2.98023e-07 13.7762 0.474106 14.6201 1.31802L27.1577 13.8555C28.0016 14.6995 28.4757 15.8441 28.4757 17.0375V28.4757H27.4757V17.0375C27.4757 16.1093 27.1069 15.219 26.4505 14.5627L13.913 2.02513C13.2566 1.36875 12.3664 1 11.4381 1Z";
+    const corner = cls => `<svg class="uv-corner ${cls}" viewBox="0 0 29 29" fill="none" aria-hidden="true"><path fill-rule="evenodd" d="${path}"></path></svg>`;
+    return `<div class="uv-wrap"><a class="uv-start" href="${href}" aria-label="Bắt đầu luyện tập"><span class="uv-txt" aria-hidden="true">${text}</span>${corner("uv-top uv-left uv-r270")}${corner("uv-top uv-right")}${corner("uv-bottom uv-left uv-r180")}${corner("uv-bottom uv-right uv-r90")}</a></div>`;
+  }
   function videoCard(l) {
     const v = (window.MQ_VIDEOS || {})[l.id];
     const find = "https://www.youtube.com/results?search_query=" + encodeURIComponent("Toán " + l.grade + " " + l.title + " bài giảng");
@@ -392,7 +403,7 @@
         <div class="card theory"><h2>📘 Kiến thức trọng tâm</h2><p class="muted">${esc(l.intro)}</p>${l.theory.map(t => "<p>" + fmt(t) + "</p>").join("")}<h3 style="margin-top:14px">Công thức cần nhớ</h3>${l.formulas.map(tex).join("")}</div>
         <div class="card"><h2>✏️ Ví dụ minh họa</h2>${ex}</div>
       </div><div class="sticky"><div class="note"><b>💡 GHI NHỚ</b><p style="margin:.5em 0 0">${fmt(l.note)}</p></div>
-        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p><a class="btn block" href="#/luyen-tap/${id}">Bắt đầu luyện tập</a><a class="btn ghost block" style="margin-top:10px" href="#/giai-bai">🧮 Giải bài tập</a></div></div></div>
+        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p>${startButton("#/luyen-tap/" + id)}<a class="btn ghost block" style="margin-top:10px" href="#/giai-bai">🧮 Giải bài tập</a></div></div></div>
       <div class="btn-row">${prev ? `<a class="btn ghost sm" href="#/bai-hoc/${prev.id}">‹ Bài trước</a>` : ""}${next && unlocked(u, next) ? `<a class="btn ghost sm" href="#/bai-hoc/${next.id}">Bài sau ›</a>` : ""}<a class="btn ghost sm" href="#/lo-trinh">Về lộ trình</a></div>`);
   }
   function revealStep(id, k, btn) {
@@ -1014,7 +1025,7 @@ ${chunk}
     try {
       const raw = file ? await extractText(file) : pasted;
       if (!title) title = file ? file.name.replace(/\.[^.]+$/, "") : "Đề cương " + new Date().toLocaleDateString("vi-VN");
-      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = '<div class="alert ok">' + esc(m) + "</div>"; });
+      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = '<div class="mq-load-box"><div class="mq-loader"></div></div><div class="alert ok">' + esc(m) + "</div>"; });
       const d = { id: uid(), title, file: file ? file.name : "", created: Date.now(), summary: r.summary, ai: r.ai };
       (u.docs = u.docs || []).unshift(d);
       if (!save()) { u.docs.shift(); busy(btn, false, "Tóm tắt"); return; }
@@ -1103,18 +1114,22 @@ ${chunk}
   }
 
   /* ---------- giải bài tập tại chỗ (js/solver.js, không dùng API) ---------- */
-  const SOLVE = { user: "", q: "", out: null };
+  const SOLVE = { user: "", q: "", out: null, busy: false, timer: 0 };
+  const thinking = '<div class="mq-load-box" role="status" aria-label="Đang suy nghĩ"><div class="mq-loader"></div></div>';
   const EXAMPLES = ["x² - 5x + 6 = 0", "2x + 3 < 7", "2x + y = 5; x - y = 1", "đạo hàm x³ - 3x + 2", "nguyên hàm 3x² + 2x", "tích phân x² từ 0 đến 1", "cấp số cộng u1=2 d=3 n=10", "sin(30°) + sqrt(16)"];
   function viewSolve(u) {
-    if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null });
+    if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null, busy: false });
     const o = SOLVE.out;
-    const result = !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("")}<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div></div>`;
+    const result = SOLVE.busy ? thinking : !o ? "" : o.error ? '<div class="alert err">' + esc(o.error) + "</div>" : `<div class="card"><h2>${esc(o.type)}</h2>${o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("")}<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div></div>`;
     return shell("giai-bai", `<div class="page-head"><h1>Giải bài tập</h1><p>Nhập đề, xem lời giải từng bước. Chạy ngay trên máy, không cần khóa hay đăng ký thêm.</p></div>
       <form class="card" id="f-solve"><label for="solve-q" class="muted small">Đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0"><div class="btn-row"><button class="btn">Giải</button></div></form>
       <div aria-live="polite">${result}</div>
       <div class="card"><h3>Dạng giải được</h3><p class="muted small">Phương trình, bất phương trình, hệ hai ẩn bậc nhất, đạo hàm, nguyên hàm và tích phân đa thức, cấp số, tính giá trị. Chưa đọc được bài toán lời văn hay hình học. Bấm một mẫu để thử:</p><div class="chips">${EXAMPLES.map(t => `<button type="button" class="chip" data-solve="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`);
   }
-  function solveNow(q) { SOLVE.q = q; SOLVE.out = window.MQSolve(q); rerender(); }
+  function solveNow(q) { // chờ một nhịp để thấy hiệu ứng "đang suy nghĩ" rồi mới hiện lời giải
+    clearTimeout(SOLVE.timer); Object.assign(SOLVE, { q, out: null, busy: true }); rerender();
+    SOLVE.timer = setTimeout(() => { SOLVE.busy = false; SOLVE.out = window.MQSolve(q); if (location.hash === "#/giai-bai") rerender(); }, 1200);
+  }
   document.addEventListener("submit", e => { if (e.target.id !== "f-solve") return; e.preventDefault(); solveNow(document.getElementById("solve-q").value); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-solve]"); if (b) solveNow(b.dataset.solve); });
 

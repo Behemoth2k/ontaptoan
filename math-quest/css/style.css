@@ -209,9 +209,7 @@ button,input,select{font:inherit;color:inherit}
 .toast.ok{background:var(--green)}.toast.err{background:var(--red)}
 .modal-bg{position:fixed;inset:0;background:rgba(7,16,40,.55);display:grid;place-items:center;z-index:90;padding:16px}
 .modal{background:var(--card);border-radius:var(--r);padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
-.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 .loading-page{min-height:50vh;display:grid;place-items:center}
-.loading-page .spinner{border-color:var(--line);border-top-color:var(--blue);width:36px;height:36px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;padding:30px 10px;color:var(--muted)}
 .empty .e{font-size:2.6rem}
@@ -345,3 +343,36 @@ body.reader-open #bookdock{right:calc(min(560px,42vw) + 16px)}
 .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
 
 @media(max-width:600px){.bottomnav a{font-size:.66rem;min-width:0}}
+
+/* From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/chatty-bear-80
+   MIT License, Copyright (c) dexter-st */
+.uv-wrap{display:flex;justify-content:center;padding:24px 0;isolation:isolate}
+.uv-start{--button-col:#e8e8e8;--border-size:5px;--rad:5px;--corner-size:24px;--corner-dist:24px;--corner-col:#000c;position:relative;cursor:pointer;padding:.75rem 1rem;background-color:var(--button-col);border-radius:var(--rad);border:1px solid color-mix(in oklab,var(--corner-col) 20%,#0000 80%);transition:.15s ease}
+.uv-start .uv-txt{display:inline-flex;font-size:1.1rem;font-family:"Inter","Segoe UI",sans-serif;color:var(--corner-col)}
+.uv-start .uv-letter{opacity:.4;transition:opacity .1s ease;transition-delay:calc(.02s * var(--i));transform:rotateX(0)}
+.uv-start .uv-bold{font-weight:bold}
+.uv-start .uv-light{font-weight:300}
+.uv-start::before{pointer-events:none;content:"";position:absolute;inset:calc(-1 * var(--border-size));z-index:-1;border-radius:calc(var(--border-size) + var(--rad));background-color:color-mix(in oklab,var(--corner-col) 10%,#0000 90%);box-shadow:0 0 0 1px color-mix(in oklab,var(--corner-col) 30%,#0000 70%),inset 0 1px 2px -1px var(--corner-col)}
+.uv-start .uv-corner{pointer-events:none;position:absolute;height:var(--corner-size);width:var(--corner-size);fill:var(--corner-col);transition:.15s ease}
+.uv-start .uv-top{top:calc(-1 * var(--corner-dist))}
+.uv-start .uv-bottom{bottom:calc(-1 * var(--corner-dist))}
+.uv-start .uv-left{left:calc(-1 * var(--corner-dist))}
+.uv-start .uv-right{right:calc(-1 * var(--corner-dist))}
+.uv-start .uv-r90{rotate:90deg}
+.uv-start .uv-r180{rotate:180deg}
+.uv-start .uv-r270{rotate:270deg}
+.uv-start:hover,.uv-start:focus-visible{--corner-dist:20px}
+.uv-start:hover .uv-letter,.uv-start:focus-visible .uv-letter{opacity:1;animation:uv-anim ease .1s forwards;animation-delay:calc(.03s * var(--i))}
+@keyframes uv-anim{50%{transform:rotateX(60deg)}}
+.uv-start:active{--corner-dist:16px}
+[data-theme=dark] .uv-start .uv-corner{fill:#e8e8e8} /* góc màu tối sẽ chìm trên nền tối */
+
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/white-cat-50
+   MIT License, Copyright (c) alexruix (Alex Ruiz) */
+.mq-load-box{padding:16px 0 32px}
+.mq-loader{width:48px;height:48px;margin:auto;position:relative}
+.mq-loader::before{content:"";width:48px;height:5px;background:#f0808050;position:absolute;top:60px;left:0;border-radius:50%;animation:mq-shadow .5s linear infinite}
+.mq-loader::after{content:"";width:100%;height:100%;background:#f08080;position:absolute;top:0;left:0;border-radius:4px;animation:mq-jump .5s linear infinite}
+.mq-loader.mini{display:inline-block;zoom:.3;margin:0;vertical-align:middle} /* bản nhỏ nằm trong nút */
+@keyframes mq-jump{15%{border-bottom-right-radius:3px}25%{transform:translateY(9px) rotate(22.5deg)}50%{transform:translateY(18px) scale(1,.9) rotate(45deg);border-bottom-right-radius:40px}75%{transform:translateY(9px) rotate(67.5deg)}100%{transform:translateY(0) rotate(90deg)}}
+@keyframes mq-shadow{0%,100%{transform:scale(1,1)}50%{transform:scale(1.2,1)}}
