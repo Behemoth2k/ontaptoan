@@ -193,7 +193,9 @@
   }
 
   /* ---------- bố cục ---------- */
-  const NAV = [["trang-chu", "🏠", "Trang chủ"], ["lo-trinh", "🗺️", "Lộ trình"], ["on-tap", "📚", "Ôn tập"], ["giai-bai", "🤖", "AI"], ["xep-hang", "🏆", "Xếp hạng"], ["ho-so", "👤", "Cá nhân"], ["cai-dat", "⚙️", "Cài đặt"]];
+  /* Icon menu: Phosphor Icons (duotone) - https://phosphoricons.com - MIT License, Copyright (c) Phosphor Icons */
+  const ph = d => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg>`;
+  const NAV = [["trang-chu", ph('<path d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/>'), "Trang chủ"], ["lo-trinh", ph('<path d="M160,72V216L96,184V40Z" opacity="0.2"/><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/>'), "Lộ trình"], ["on-tap", ph('<path d="M48,72h64V184H48ZM190.64,38.39a8,8,0,0,0-9.5-6.21l-46.81,10a8.07,8.07,0,0,0-6.15,9.57L139.79,107l62.46-13.42Z" opacity="0.2"/><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/>'), "Ôn tập"], ["giai-bai", ph('<path d="M200,56H56A24,24,0,0,0,32,80V192a24,24,0,0,0,24,24H200a24,24,0,0,0,24-24V80A24,24,0,0,0,200,56ZM164,184H92a20,20,0,0,1,0-40h72a20,20,0,0,1,0,40Z" opacity="0.2"/><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Zm4,28H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24Z"/>'), "Chatbot"], ["xep-hang", ph('<path d="M200,48v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112V48Z" opacity="0.2"/><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/>'), "Xếp hạng"], ["ho-so", ph('<path d="M192,96a64,64,0,1,1-64-64A64,64,0,0,1,192,96Z" opacity="0.2"/><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>'), "Cá nhân"], ["cai-dat", ph('<path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/>'), "Cài đặt"]];
   /* Nút ☰ ẩn/hiện menu. From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/good-wolverine-51
      MIT License, Copyright (c) Cevorob (Cevorob). Dấu X = menu đang mở. */
   const phone = matchMedia("(max-width:900px)");
@@ -216,10 +218,6 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && SIDE.drawer) setSide(false); });
   phone.addEventListener("change", () => { SIDE.drawer = false; syncSide(); });
 
-  /* Nút thanh trượt ở mục Cài đặt. From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/splendid-panda-48
-     MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
-  const filterIcon = '<span class="uv-filter" aria-hidden="true"><svg viewBox="0 0 512 512" height="1em"><path d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z"/></svg></span>';
-
   /* Nút cơ khí. From Uiverse.io by SupportHotline - https://uiverse.io/SupportHotline/odd-wasp-42
      MIT License, Copyright (c) SupportHotline (Support Hotline).
      Bọc chữ của mọi .btn (kể cả nút tạo sau) để chữ thu nhỏ khi rê và bấm. */
@@ -230,11 +228,11 @@
   new MutationObserver(wrapButtons).observe(document.body, { childList: true, subtree: true });
 
   function shell(active, inner) {
-    const side = NAV.map(n => `<a class="nav-item ${n[0] === "cai-dat" ? "nav-set " : ""}${active === n[0] ? "active" : ""}" href="#/${n[0]}">${n[0] === "cai-dat" ? filterIcon : `<span class="ic">${n[1]}</span>`}${n[2]}</a>`).join("");
+    const side = NAV.map(n => `<a class="nav-item ${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
     const bottom = NAV.filter(n => n[0] !== "cai-dat").map(n => `<a class="${active === n[0] ? "active" : ""}" href="#/${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("");
     return `<div class="shell${sideClass()}">${burger()}<div class="side-shade" data-side-close></div><aside class="sidebar"><div class="brand"><div class="logo">∑</div>MATH QUEST</div>${side}<div class="side-foot">Toán lớp 11</div></aside><main class="main" id="main">${inner}</main><nav class="bottomnav" aria-label="Điều hướng chính">${bottom}</nav></div>`;
   }
-  const authShell = inner => `<div class="auth"><div class="auth-card"><div class="brand"><div class="logo">∑</div>MATH QUEST</div><p class="auth-sub">Học Toán lớp 11 theo chặng • Tích XP mỗi ngày</p><div class="card">${inner}</div></div></div>`;
+  const authShell = inner => `<div class="auth">${graphHero()}<div class="auth-card"><div class="brand"><div class="logo">∑</div>MATH QUEST</div><p class="auth-sub">Học Toán lớp 11 theo chặng • Tích XP mỗi ngày</p><div class="card">${inner}</div></div></div>`;
   const statChips = u => { const xp = totalXP(u); return `<div class="topstats"><div class="ts"><span style="display:inline-block;animation:flame 1.4s infinite">🔥</span> ${streak(u)} ngày</div><div class="ts">⭐ ${xp} XP</div><div class="ts">🏅 Cấp ${levelOf(xp)}</div></div>`; };
 
   /* ---------- trang 01: đăng nhập ---------- */
@@ -352,6 +350,80 @@
   }
 
   /* ---------- trang 03: trang chủ ---------- */
+/* khung giới thiệu cạnh màn đăng nhập: đồ thị lượng giác lớp 11, đổi hàm bằng nút chọn (CSS thuần) */
+  // lấy mẫu dư hai bên để đường chạy không bị hụt; chặn ±6 để tan không ra vô cực
+  const samples = f => Array.from({ length: 1021 }, (_, i) => Math.max(-6, Math.min(6, f(-4 * Math.PI + i * Math.PI / 120))));
+  function wavePath(ys) {
+    let d = "", pen = false, prev = 0;
+    ys.forEach((y, i) => {
+      const jump = Math.abs(y - prev) > 3; prev = y; // ngắt nét ở tiệm cận của tan
+      if (Math.abs(y) > 2.2) { pen = false; return; }
+      d += (pen && !jump ? "L" : "M") + (200 + (-4 * Math.PI + i * Math.PI / 120) * 30).toFixed(1) + " " + (100 - y * 40).toFixed(1); pen = true;
+    });
+    return d;
+  }
+  const FUNCS = [["sin", "y = sin x", "Tuần hoàn chu kì 2π · giá trị từ −1 đến 1", Math.sin],
+    ["cos", "y = cos x", "Hàm chẵn · đồ thị đối xứng qua trục tung", Math.cos],
+    ["tan", "y = tan x", "Tuần hoàn chu kì π · không xác định tại π/2 + kπ", Math.tan]];
+  /* đổi hàm: sóng biến dạng từ từ sang đồ thị mới (khoảng 1,2 giây) */
+  let WAVE = null, waveFrame = 0;
+  document.addEventListener("change", e => {
+    if (e.target.name !== "gh-fn") return;
+    const next = FUNCS.find(f => "gh-" + f[0] === e.target.id), path = document.getElementById("gh-curve");
+    if (!next || !path) return;
+    cancelAnimationFrame(waveFrame);
+    const from = WAVE.slice(), to = samples(next[3]), dur = reduced() ? 0 : 1200;
+    let start = null;
+    const step = now => {
+      if (start === null) start = now;
+      const t = dur ? Math.min(1, (now - start) / dur) : 1, k = t * t * (3 - 2 * t);
+      WAVE = t === 1 ? to : from.map((y, i) => y + (to[i] - y) * k);
+      path.setAttribute("d", wavePath(WAVE));
+      if (t < 1) waveFrame = requestAnimationFrame(step);
+    };
+    waveFrame = requestAnimationFrame(step);
+  });
+
+  function graphHero() {
+    return `<section class="gh" aria-labelledby="gh-title">
+      <div class="gh-copy">
+        <h2 id="gh-title">Nhìn đồ thị, <br>hiểu hàm số.</h2>
+        <p>Học Toán 11 bằng bài ngắn, luyện tập có chấm điểm và chatbot giải bài.</p>
+        
+      </div>
+      <div class="gh-body"><div class="gh-graph" role="group" aria-label="Đồ thị hàm số lượng giác">
+        ${FUNCS.map((f, i) => `<input type="radio" name="gh-fn" id="gh-${f[0]}" ${i ? "" : "checked"}>`).join("")}
+        <div class="gh-tabs">${FUNCS.map(f => `<label for="gh-${f[0]}">${f[0]} x</label>`).join("")}</div>
+        <input type="checkbox" id="gh-play" aria-label="Dừng hoặc chạy đồ thị">
+        <svg viewBox="0 0 400 200" aria-hidden="true">
+          <defs><clipPath id="gh-clip"><rect x="11" y="0" width="378" height="200"/></clipPath></defs>
+          <path class="gh-axis" d="M0 100H400M200 0V200"/>
+          <path class="gh-tick" d="M11 96v8M105.8 96v8M294.2 96v8M389 96v8M196 60h8M196 140h8"/>
+          <g class="gh-num"><text x="11" y="118">−2π</text><text x="105.8" y="118">−π</text><text x="294.2" y="118">π</text><text x="385" y="118">2π</text><text x="212" y="56">1</text><text x="214" y="148">−1</text></g>
+          <g clip-path="url(#gh-clip)"><path class="gh-line" id="gh-curve" d="${wavePath(WAVE = samples(Math.sin))}"/></g>
+        </svg>
+        ${FUNCS.map(f => `<div class="gh-info gh-i-${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join("")}
+        <label class="gh-play" for="gh-play"></label>
+      </div>
+      <div class="gh-side">
+        <h3>Chủ đề Toán 11</h3>
+        <ul class="gh-chaps">${Object.keys(CHAPTERS).map(c => { const n = LESSONS.filter(l => l.chapter === c).length; return n ? `<li><span>${CHAPTERS[c].icon} ${esc(c)}</span><b>${n} bài</b></li>` : ""; }).join("")}</ul>
+        <h3>Bạn sẽ có</h3>
+        <ul class="gh-feats">
+          <li>📖 Bài học ngắn theo lộ trình, kèm video</li>
+          <li>🎯 Luyện tập và kiểm tra, chấm điểm ngay</li>
+          <li>🤖 Chatbot giải bài, vẽ hình minh họa</li>
+          <li>🔥 Tích XP, giữ chuỗi ngày, mở huy hiệu</li>
+        </ul>
+      </div></div>
+      <dl class="gh-stats">
+        <div><dt>Bài học</dt><dd>${LESSONS.length}</dd></div>
+        <div><dt>Câu luyện tập</dt><dd>${LESSONS.reduce((n, l) => n + l.questions.length, 0)}</dd></div>
+        <div><dt>Chủ đề</dt><dd>${new Set(LESSONS.map(l => l.chapter)).size}</dd></div>
+      </dl>
+    </section>`;
+  }
+
   function viewHome(u) {
     const xp = totalXP(u), lv = levelOf(xp), inLv = xp % XP_PER_LEVEL, tx = todayXP(u), goal = u.settings.goal;
     const nl = nextLesson(u), done = passedCount(u), pct = Math.round(100 * done / LESSONS.length);
@@ -366,6 +438,7 @@
       return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between"><b>${CHAPTERS[c].icon} ${esc(c)}</b><span class="small muted">${d}/${ls.length} bài</span></div><div class="bar thin green"><i style="width:${100 * d / ls.length}%"></i></div></div>`; }).join("");
     const reminder = u.settings.notif && tx < goal ? `<div class="alert" style="background:var(--orange-l);color:#b86e00">🔔 Nhắc nhở: hôm nay bạn mới đạt ${tx}/${goal} XP. Học một bài để giữ chuỗi ${streak(u)} ngày nhé!</div>` : "";
     return shell("trang-chu", `
+      
       <div class="page-head"><h1>Chào ${esc(u.name.split(" ").slice(-1)[0])}! 👋</h1><p>Tiến độ học tập của bạn</p></div>
       ${statChips(u)}${reminder}
       <div class="card hero"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>${titleOf(lv)} · Cấp ${lv}</h2><b>${done}/${LESSONS.length} bài học</b></div>
@@ -382,7 +455,7 @@
           <div><div class="big" style="font-size:1.4rem;font-weight:900;color:var(--navy)">${tx}/${goal} XP</div><div class="small muted">Đã làm ${plural(todayAt.length, "lượt")} luyện tập hôm nay</div></div></div>
           <div class="listrow"><span>${todayAt.length ? "✅" : "⬜"}</span><div class="grow">Hoàn thành ít nhất 1 bài luyện tập</div></div>
           <div class="listrow"><span>${tx >= goal ? "✅" : "⬜"}</span><div class="grow">Đạt ${goal} XP trong ngày</div></div></div>
-        <div class="card"><h2>Chủ đề Toán lớp ${u.grade}</h2>${chapRows}</div>
+        <div class="card chapcard"><h2>Chủ đề Toán lớp ${u.grade}</h2>${chapRows}</div>
       </div></div>`);
   }
 
@@ -462,7 +535,7 @@
         <div class="card theory"><h2>📘 Kiến thức trọng tâm</h2><p class="muted">${esc(l.intro)}</p>${l.theory.map(t => "<p>" + fmt(t) + "</p>").join("")}<h3 style="margin-top:14px">Công thức cần nhớ</h3>${l.formulas.map(tex).join("")}</div>
         <div class="card"><h2>✏️ Ví dụ minh họa</h2>${ex}</div>
       </div><div class="sticky"><div class="note"><b>💡 GHI NHỚ</b><p style="margin:.5em 0 0">${fmt(l.note)}</p></div>
-        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p>${startButton("#/luyen-tap/" + id)}<a class="btn ghost block" style="margin-top:10px" href="#/giai-bai">🤖 Hỏi AI</a></div></div></div>
+        <div class="card" style="margin-top:16px"><h3>Sẵn sàng luyện tập?</h3><p class="muted small" style="margin-top:0">Làm ${l.questions.length} câu hỏi. Đúng từ ${Math.ceil(PASS * l.questions.length)} câu trở lên để hoàn thành bài.</p>${startButton("#/luyen-tap/" + id)}<a class="btn ghost block" style="margin-top:10px" href="#/giai-bai">🤖 Hỏi Chatbot</a></div></div></div>
       <div class="btn-row">${prev ? `<a class="btn ghost sm" href="#/bai-hoc/${prev.id}">‹ Bài trước</a>` : ""}${next && unlocked(u, next) ? `<a class="btn ghost sm" href="#/bai-hoc/${next.id}">Bài sau ›</a>` : ""}<a class="btn ghost sm" href="#/lo-trinh">Về lộ trình</a></div>`);
   }
   function revealStep(id, k, btn) {
@@ -656,7 +729,9 @@
      MIT License, Copyright (c) Yaya12085 (Yaya Mohamed) */
   const orbSwitch = (id, on, label) => `<span class="uv-orb"><input type="checkbox" id="${id}" ${label ? `aria-label="${label}"` : ""} ${on ? "checked" : ""}><label for="${id}"></label></span>`;
   /* công tắc Sáng/Tối: bật = sáng, tắt = tối */
-  const themeSwitch = theme => orbSwitch("s-theme", theme !== "dark", "Giao diện sáng");
+  /* Công tắc trăng / mặt trời. From Uiverse.io by alexruix - https://uiverse.io/alexruix/splendid-liger-23
+     MIT License, Copyright (c) alexruix (Alex Ruiz). Bật = sáng, tắt = tối. */
+  const themeSwitch = theme => `<label class="uv-sky"><input type="checkbox" id="s-theme" aria-label="Giao diện sáng" ${theme === "dark" ? "" : "checked"}><span class="uv-sky-slider"></span></label>`;
   document.addEventListener("change", e => {
     if (e.target.id !== "s-theme") return;
     const u = me(), v = e.target.checked ? "light" : "dark";
@@ -1169,31 +1244,38 @@ ${chunk}
     if (html === null) { $app.innerHTML = shell("", '<div class="empty"><div class="e">🧭</div><h2>Không tìm thấy trang</h2><p>Nội dung bạn tìm không tồn tại.</p><a class="btn" href="#/trang-chu">Về trang chủ</a></div>'); return done(); }
     $app.innerHTML = html; done();
     if (!keepQuiz) window.scrollTo(0, 0);
-    function done() { mathArt(!!u && !["luyen-tap", "kiem-tra"].includes(page)); $app.classList.toggle("still", !!keepQuiz);hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "giai-bai": "AI", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
+    function done() { mathArt(!!u && !["luyen-tap", "kiem-tra"].includes(page)); $app.classList.toggle("still", !!keepQuiz);hydrate($app); fx(page, arg); document.title = "MATH QUEST · " + (({ "trang-chu": "Trang chủ", "lo-trinh": "Lộ trình", "bai-hoc": "Bài học", "luyen-tap": "Luyện tập", "kiem-tra": "Kiểm tra", "on-tap": "Ôn tập", "de-cuong": "Đề cương", "xep-hang": "Xếp hạng", "giai-bai": "Chatbot", "ho-so": "Hồ sơ", "cai-dat": "Cài đặt", "ket-qua": "Kết quả", "dang-nhap": "Đăng nhập", "dang-ky": "Đăng ký" })[page] || "Toán THPT"); }
   }
 
-  /* ---------- hình trang trí toán học ở khoảng trống bên phải (màn rộng) ---------- */
-  function mathArt(show) {
-    let el = document.getElementById("mathart");
-    if (!el) {
-      let wave = "";
-      for (let x = -100; x <= 400; x += 5) wave += (x === -100 ? "M" : "L") + x + " " + (420 - 45 * Math.sin(x / 50 * Math.PI)).toFixed(1);
-      el = document.createElement("div"); el.id = "mathart"; el.setAttribute("aria-hidden", "true");
-      el.innerHTML = `<svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid meet">
-        <path class="ax" d="M60 170H340M200 40V300"/><circle cx="200" cy="170" r="100"/>
-        <g class="spin"><path class="hl" d="M200 170H300"/><circle class="dot" cx="300" cy="170" r="6"/></g>
-        <text x="200" y="325">sin²x + cos²x = 1</text>
-        <path class="ax" d="M40 420H360"/><svg x="50" y="360" width="300" height="120" viewBox="50 360 300 120"><path class="hl wave" d="${wave}"/></svg>
-        <text x="200" y="505">y = sin x</text>
-        <path class="ax" d="M80 650H320M200 535V665"/><path class="hl draw" pathLength="100" d="M110 545Q200 755 290 545"/>
-        <text x="200" y="690">y = x²</text>
-        <circle cx="200" cy="790" r="70"/><g class="turn"><path class="hl" d="M200 720L260.6 825H139.4Z"/></g>
-        <text x="200" y="890">S = abc / 4R</text></svg>`;
-      document.body.appendChild(el);
-    }
-    el.hidden = !show;
+  /* ---------- cột thẻ bổ sung ở khoảng trống bên phải (màn rộng) ---------- */
+  const FORMULAS = [["Hệ thức cơ bản", "\\sin^2 a + \\cos^2 a = 1"], ["Công thức nhân đôi", "\\cos 2a = 2\\cos^2 a - 1"], ["Công thức cộng", "\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b"],
+    ["Cấp số cộng", "u_n = u_1 + (n-1)d"], ["Cấp số nhân", "u_n = u_1 q^{\\,n-1}"], ["Đạo hàm lũy thừa", "(x^n)' = n x^{n-1}"], ["Lôgarit của tích", "\\log_a(MN) = \\log_a M + \\log_a N"]];
+  function mathArt(show) { // tên cũ, giữ để chỗ gọi không đổi
+    let el = document.getElementById("rail");
+    if (!el) { el = document.createElement("aside"); el.id = "rail"; el.setAttribute("aria-label", "Thông tin thêm"); document.body.appendChild(el); }
+    const u = show ? me() : null;
+    el.hidden = !u;
+    if (!u) { el.innerHTML = ""; return; }
+    const f = FORMULAS[new Date(today() + "T00:00:00Z").getUTCDate() % FORMULAS.length];
+    const days = Array.from({ length: 7 }, (_, i) => { const d = addDays(today(), i - 6); return { d, x: u.xpLog[d] || 0 }; }), max = Math.max(1, ...days.map(d => d.x));
+    const dn = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+    const next = gradeLessons(u.grade).filter(l => !passed(u, l.id)).slice(0, 3);
+    el.innerHTML = `
+      <div class="card"><h3>💡 Công thức hôm nay</h3><p class="small muted">${f[0]}</p><div class="m d">${esc(f[1])}</div></div>
+      <div class="card"><h3>📈 XP 7 ngày qua</h3><div class="week">${days.map(d => `<div><i style="height:${Math.round(60 * d.x / max)}px" title="${d.x} XP"></i>${dn[new Date(d.d + "T00:00:00Z").getUTCDay()]}</div>`).join("")}</div></div>
+      ${next.length ? `<div class="card"><h3>📚 Nên học tiếp</h3>${next.map(l => `<a class="listrow" href="#/bai-hoc/${l.id}"><div class="ico">${CHAPTERS[l.chapter].icon}</div><div class="grow"><b>${esc(l.title)}</b><span class="small muted">${esc(l.chapter)}</span></div></a>`).join("")}</div>` : ""}
+      <div class="card rail-extra"><h3>🧭 Đi nhanh</h3><div class="rail-links"><a href="#/lo-trinh">🗺 Lộ trình</a><a href="#/on-tap">📚 Ôn tập</a><a href="#/xep-hang">🏆 Xếp hạng</a><a href="#/cai-dat">⚙ Cài đặt</a></div></div>
+      <div class="card rail-extra"><h3>🤖 Hỏi nhanh Chatbot</h3><div class="rail-links">${["công thức lượng giác", "đạo hàm là gì?", "sin x = 1/2", "cấp số cộng u1=2 d=3 n=10"].map(q => `<button type="button" data-railask="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+    hydrate(el);
   }
-
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-railask]");
+    if (!b) return;
+    const q = b.dataset.railask;
+    if (location.hash === "#/giai-bai") return solveNow(q);
+    addEventListener("hashchange", () => setTimeout(() => solveNow(q), 0), { once: true });
+    location.hash = "#/giai-bai";
+  });
   /* ---------- giải bài tập tại chỗ (js/solver.js, không dùng API) ---------- */
   const SOLVE = { user: "", q: "", out: null, busy: false, timer: 0 };
   /* From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/ugly-bullfrog-62
@@ -1220,14 +1302,62 @@ ${chunk}
     const o = SOLVE.out;
     const answer = !o || o.error ? "" : o.plain ? o.steps.map(t => `<p>${fmt(t)}</p>`).join("") + (o.lesson ? `<a class="btn ghost sm" href="#/bai-hoc/${o.lesson}">Mở bài học này</a>` : "") : o.steps.map((t, i) => `<div class="step"><b>Bước ${i + 1}:</b> ${fmt(t)}</div>`).join("") + `<div class="answer">✅ Đáp số: ${fmt(o.answer)}</div>`;
     const result = SOLVE.busy ? thinking : !o ? "" : o.error ? outBox('<p class="uv-out-err">' + esc(o.error) + "</p>") : outBox(`<h2>${esc(o.type)}</h2>${o.fig || ""}${answer}`);
-    return shell("giai-bai", `<div class="page-head"><h1>AI Toán</h1><p>Hỏi lý thuyết hoặc nhập đề để xem lời giải. Chạy ngay trên máy, không cần khóa.</p></div>
-      <form class="card" id="f-solve">${uvSelect("topic", "solve-kind", kindOptions(), "uv-sel-gap")}<label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="300" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0">${startButton("", [["giải", ""], ["bài", ""], ["giúp", "uv-bold"], ["mình", "uv-bold"]], "Giải bài giúp mình")}</form>
+    return shell("giai-bai", `<div class="page-head"><h1>Chatbot Toán</h1></div>
+      <form class="card" id="f-solve">${uvSelect("topic", "solve-kind", kindOptions(), "uv-sel-gap")}<label for="solve-q" class="muted small">Câu hỏi hoặc đề bài (mũ viết ^, căn viết sqrt)</label><input class="input" id="solve-q" maxlength="1000" aria-label="Câu hỏi" autocomplete="off" spellcheck="false" value="${esc(SOLVE.q)}" placeholder="x^2 - 5x + 6 = 0">${startButton("", [["giải", ""], ["bài", ""], ["giúp", "uv-bold"], ["mình", "uv-bold"]], "Giải bài giúp mình")}</form>
       <div aria-live="polite">${result}</div>
       <div class="card"><h3>Mình làm được gì</h3><p class="muted small">Giải phương trình, bất phương trình, hệ, đạo hàm, tích phân, cấp số, mũ, lôgarit, lượng giác cơ bản, tổ hợp, bảng cửu chương, diện tích và thể tích, giải thích lý thuyết theo bài học. Chưa đọc được bài toán lời văn. Bấm một mẫu để thử:</p><div class="chips">${EXAMPLES.map(t => `<button type="button" class="chip" data-solve="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`);
   }
   function solveNow(q) { // chờ một nhịp để thấy hiệu ứng "đang suy nghĩ" rồi mới hiện lời giải
     clearTimeout(SOLVE.timer); Object.assign(SOLVE, { q, out: null, busy: true }); rerender();
-    SOLVE.timer = setTimeout(() => { SOLVE.busy = false; SOLVE.out = window.MQSolve(q); SOLVE.grow = true; if (location.hash === "#/giai-bai") rerender(); SOLVE.grow = false; }, 2200); // grow: chỉ dãn khung đúng lúc vừa trả lời xong
+    SOLVE.timer = setTimeout(() => { SOLVE.busy = false; SOLVE.out = window.MQSolve(q); SOLVE.grow = true; if (location.hash === "#/giai-bai") { rerender(); setTimeout(typeAnswer, 0); } SOLVE.grow = false; }, 2200); // grow: chỉ dãn khung đúng lúc vừa trả lời xong
+  }
+  /* câu trả lời hiện dần như đang gõ, hình minh họa được vẽ từng nét. Bấm vào khung để hiện hết ngay. */
+  function typeAnswer() {
+    const box = document.querySelector(".uv-out");
+    if (!box || reduced()) return;
+    const units = [];
+    const walk = n => {
+      if (n.nodeType === 3) { if (n.nodeValue.trim()) units.push({ t: n, text: n.nodeValue }); return; }
+      if (n.nodeType !== 1 || n.matches(".uv-term-head")) return;
+      if (n.matches(".fig")) units.push({ el: n, fig: true });
+      else if (n.matches(".m, .ph, .btn")) units.push({ el: n });
+      else { if (n !== box && !n.matches("b, i, strong, em, span")) units.push({ el: n }); n.childNodes.forEach(walk); }
+    };
+    walk(box);
+    units.forEach(x => { if (x.t) x.t.nodeValue = ""; else x.el.classList.add("tw-hide"); });
+    const total = units.reduce((n, x) => n + (x.text ? x.text.length : 0), 0), step = Math.max(1, Math.ceil(total / 220));
+    const wait = ms => new Promise(done => setTimeout(done, ms));
+    let skip = false;
+    box.addEventListener("click", () => { skip = true; box.querySelectorAll("svg *").forEach(el => el.getAnimations().forEach(a => a.finish())); });
+    (async () => {
+      await wait(450); // chờ khung dãn ra
+      for (const x of units) {
+        if (!box.isConnected) return;
+        if (x.t) {
+          const caret = document.createElement("span"); caret.className = "tw-caret"; x.t.after(caret);
+          for (let i = step; i < x.text.length && !skip; i += step) { x.t.nodeValue = x.text.slice(0, i); await wait(22); }
+          x.t.nodeValue = x.text; caret.remove();
+        } else {
+          x.el.classList.remove("tw-hide");
+          if (x.fig) { const ms = drawFigure(x.el); for (let t = 0; t < ms && !skip; t += 100) await wait(100); }
+          else if (!skip && x.el.matches(".m")) await wait(160);
+        }
+      }
+    })();
+  }
+  function drawFigure(fig) { // từng nét một, theo đúng thứ tự trong hình: nét sau chỉ bắt đầu khi nét trước xong
+    const parts = [...fig.querySelectorAll("svg :is(path, line, circle, ellipse, polygon, polyline, rect, text)")];
+    const strokes = parts.filter(el => el.tagName !== "text").length, dur = Math.max(380, Math.min(950, 8000 / Math.max(1, strokes)));
+    let at = 0;
+    parts.forEach(el => {
+      const css = getComputedStyle(el), isText = el.tagName === "text", fillOnly = !isText && css.stroke === "none";
+      const time = isText ? 240 : fillOnly ? 350 : dur, timing = { duration: time, delay: at, fill: "backwards", easing: "ease-in-out" };
+      at += time;
+      if (isText || fillOnly || css.strokeDasharray !== "none") return el.animate([{ opacity: 0 }, { opacity: 1 }], timing); // chữ, mảng tô, nét đứt: hiện dần
+      el.setAttribute("pathLength", "1");
+      el.animate([{ strokeDasharray: "1 1", strokeDashoffset: 1, fillOpacity: 0 }, { strokeDasharray: "1 1", strokeDashoffset: 0, fillOpacity: 0, offset: .8 }, { strokeDasharray: "1 1", strokeDashoffset: 0, fillOpacity: 1 }], timing);
+    });
+    return at + 150;
   }
   document.addEventListener("submit", e => { if (e.target.id !== "f-solve") return; e.preventDefault(); solveNow(document.getElementById("solve-q").value); });
   document.addEventListener("click", e => { const b = e.target.closest("[data-solve]"); if (b) solveNow(b.dataset.solve); });
