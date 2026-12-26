@@ -233,7 +233,7 @@
     Object.entries(errs).forEach(([k, v]) => { const el = form.querySelector(`[data-err="${k}"]`); if (el) { el.textContent = v; const inp = el.previousElementSibling; if (inp) inp.classList.add("err"); } });
     return Object.keys(errs).length === 0;
   }
-  const busy = (btn, on, label) => { btn.disabled = on; btn.innerHTML = on ? '<span class="spinner"></span> Đang xử lý…' : label; };
+  const busy = (btn, on, label) => { btn.disabled = on; btn.innerHTML = on ? '<span class="mq-loader mini"></span> Đang xử lý…' : label; };
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   async function doLogin(form) {
@@ -495,6 +495,9 @@
   }
 
   /* ---------- trang 08: hồ sơ ---------- */
+  /* From Uiverse.io by andrew-demchenk0 - https://uiverse.io/andrew-demchenk0/odd-squid-52
+     MIT License, Copyright (c) andrew-demchenk0 (A) */
+  const settingsButton = '<a class="uv-set" href="#/cai-dat"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="uv-set-icon" aria-hidden="true"><g stroke-width="1.5" stroke-linecap="round" stroke="#5d41de"><circle r="2.5" cy="10" cx="10"></circle><path fill-rule="evenodd" d="m8.39079 2.80235c.53842-1.51424 2.67991-1.51424 3.21831-.00001.3392.95358 1.4284 1.40477 2.3425.97027 1.4514-.68995 2.9657.82427 2.2758 2.27575-.4345.91407.0166 2.00334.9702 2.34248 1.5143.53842 1.5143 2.67996 0 3.21836-.9536.3391-1.4047 1.4284-.9702 2.3425.6899 1.4514-.8244 2.9656-2.2758 2.2757-.9141-.4345-2.0033.0167-2.3425.9703-.5384 1.5142-2.67989 1.5142-3.21831 0-.33914-.9536-1.4284-1.4048-2.34247-.9703-1.45148.6899-2.96571-.8243-2.27575-2.2757.43449-.9141-.01669-2.0034-.97028-2.3425-1.51422-.5384-1.51422-2.67994.00001-3.21836.95358-.33914 1.40476-1.42841.97027-2.34248-.68996-1.45148.82427-2.9657 2.27575-2.27575.91407.4345 2.00333-.01669 2.34247-.97026z" clip-rule="evenodd"></path></g></svg><span class="uv-set-label">Cài đặt</span></a>';
   function viewProfile(u) {
     const xp = totalXP(u), lv = levelOf(xp), inLv = xp % XP_PER_LEVEL, done = passedCount(u);
     const days = [...Array(7)].map((_, i) => { const d = addDays(today(), i - 6); return { d, x: u.xpLog[d] || 0 }; });
@@ -503,7 +506,7 @@
     const chapRows = Object.keys(CHAPTERS).map(c => { const ls = LESSONS.filter(l => l.chapter === c), d = ls.filter(l => passed(u, l.id)).length;
       return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>${CHAPTERS[c].icon} ${esc(c)}</b><span class="small muted">${d}/${ls.length}</span></div><div class="bar thin green"><i style="width:${100 * d / ls.length}%"></i></div></div>`; }).join("");
     const earned = BADGES.filter(b => u.badges[b.id]).length;
-    return shell("ho-so", `<div class="page-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>Hồ sơ người học</h1><a class="btn ghost sm" href="#/cai-dat">⚙️ Cài đặt</a></div>
+    return shell("ho-so", `<div class="page-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>Hồ sơ người học</h1>${settingsButton}</div>
       <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button class="avatar-big" style="cursor:pointer" data-act="avatar" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">${u.avatar}</button>
         <div style="flex:1;min-width:220px"><h2 style="margin:0">${esc(u.name)}</h2><div class="muted">Lớp ${u.grade}${u.username ? " · @" + esc(u.username) : ""}</div><div style="margin-top:8px"><b>Cấp ${lv} · ${titleOf(lv)}</b></div><div class="bar" style="margin:6px 0 4px"><i style="width:${100 * inLv / XP_PER_LEVEL}%"></i></div><div class="small muted">${inLv}/${XP_PER_LEVEL} XP đến cấp ${lv + 1}</div></div></div>
       <div class="section-title"><h2 style="margin:0">Thống kê</h2></div>
@@ -1025,7 +1028,7 @@ ${chunk}
     try {
       const raw = file ? await extractText(file) : pasted;
       if (!title) title = file ? file.name.replace(/\.[^.]+$/, "") : "Đề cương " + new Date().toLocaleDateString("vi-VN");
-      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = '<div class="alert ok">' + esc(m) + "</div>"; });
+      const r = await buildAnalysis(raw, title, {}, m => { al.innerHTML = '<div class="mq-load-box"><div class="mq-loader"></div></div><div class="alert ok">' + esc(m) + "</div>"; });
       const d = { id: uid(), title, file: file ? file.name : "", created: Date.now(), summary: r.summary, ai: r.ai };
       (u.docs = u.docs || []).unshift(d);
       if (!save()) { u.docs.shift(); busy(btn, false, "Tóm tắt"); return; }
@@ -1115,9 +1118,7 @@ ${chunk}
 
   /* ---------- giải bài tập tại chỗ (js/solver.js, không dùng API) ---------- */
   const SOLVE = { user: "", q: "", out: null, busy: false, timer: 0 };
-  /* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
-     MIT License, Copyright (c) adamgiebl (Adam Giebl) */
-  const thinking = '<div class="ai-dots" role="status" aria-label="Đang suy nghĩ">' + '<div class="ai-dot"></div>'.repeat(5) + "</div>";
+  const thinking = '<div class="mq-load-box" role="status" aria-label="Đang suy nghĩ"><div class="mq-loader"></div></div>';
   const EXAMPLES = ["x² - 5x + 6 = 0", "2x + 3 < 7", "2x + y = 5; x - y = 1", "đạo hàm x³ - 3x + 2", "nguyên hàm 3x² + 2x", "tích phân x² từ 0 đến 1", "cấp số cộng u1=2 d=3 n=10", "sin(30°) + sqrt(16)"];
   function viewSolve(u) {
     if (SOLVE.user !== u.id) Object.assign(SOLVE, { user: u.id, q: "", out: null, busy: false });
